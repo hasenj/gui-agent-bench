@@ -1,0 +1,19 @@
+{
+  "framework": "fyne",
+  "version": "v2.8.5",
+  "app": "csvlens",
+  "compiled": true,
+  "iterations": 3,
+  "cold_build_sec": 65.97,
+  "incremental_build_sec": 6.67,
+  "binary_size_bytes": 32330082,
+  "project_disk_bytes": 32403456,
+  "loc": 1469,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/fyne/csvlens/light.png",
+    "screenshots/fyne/csvlens/dark.png"
+  ],
+  "notes": "Compiled on the first attempt with zero compile errors; 1 runtime fix iteration resolved widget.Select.SetSelected firing OnChanged before downstream widgets were initialized, followed by 2 visual polish iterations guided by headless screenshots (tuning auto column widths to avoid truncating ID/status values and aligning Row Inspector field labels with crisp Light/Dark contrast). Fyne's widget.Table provided native virtualization over 50,000 rows, built-in drag-to-resize column headers, and custom clickable sort headers, while embedding widget.Table enabled direct Up/Down/PageUp/PageDown row selection. Full-window headless software rendering via fyne.io/fyne/v2/test and driver/software worked cleanly without stealing focus or external harnesses. Main friction points were slow cold/incremental CGo builds on macOS (~66s cold, ~6.7s incremental), a ~32 MB binary, and needing a custom cell widget for full-row selection highlighting and status indicators."
+}
