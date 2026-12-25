@@ -1,0 +1,16 @@
+{
+  "framework": "gpui",
+  "version": "0.2.2",
+  "app": "splittrip",
+  "compiled": true,
+  "iterations": 2,
+  "cold_build_sec": 407.62,
+  "incremental_build_sec": 23.01,
+  "binary_size_bytes": 4603328,
+  "project_disk_bytes": 1306402816,
+  "loc": 4634,
+  "headless_self_verified": false,
+  "tests_passed": true,
+  "screenshots": [],
+  "notes": "Initial attempt with gpui 0.3.0 failed on stable rustc 1.99.1 due to unstable std::mem::DropGuard (E0658 #144426). Switched to stable gpui 0.2.2 (iteration 1) and resolved 10 API/type mismatches (iteration 2), then cleaned up 2 warnings for a zero-warning release build. cold_build_sec sums clean dependency compile (358.41s) + initial release link (49.21s) with thin LTO + strip; project_disk_bytes was measured right after cargo build --release (1,306,402,816 B; 3,967,913,984 B after also building debug cargo test). gpui 0.2.2 lacks a headless Metal PNG renderer, so headless_self_verified is false and no PNG screenshots were generated; all 7 tests pass including a headless #[gpui::test] TestAppContext UI flow test verifying Light/Dark toggle, participant add/validation/remove, add/edit expense modal, custom split live validation, filters, minimum-transfer settlement math, clipboard copy, JSON persistence, and Reset Sample."
+}
