@@ -1,0 +1,19 @@
+{
+  "framework": "fyne",
+  "version": "v2.8.5",
+  "app": "regexlab",
+  "compiled": true,
+  "iterations": 1,
+  "cold_build_sec": 56.73,
+  "incremental_build_sec": 4.14,
+  "binary_size_bytes": 32164194,
+  "project_disk_bytes": 32251904,
+  "loc": 1851,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/fyne/regexlab/light.png",
+    "screenshots/fyne/regexlab/dark.png"
+  ],
+  "notes": "Compiled cleanly on first attempt as a native macOS arm64 binary with fyne.io/fyne/v2 v2.8.5 (Go 1.26.6, GOWORK=off). Headless rendering verified via Fyne's built-in test app and driver/software.RenderCanvas without opening GUI windows or stealing focus. One fix iteration switched clipboard access to app.Clipboard() and refined muted label contrast, preset dropdown width, and table column widths after visually inspecting light.png and dark.png. All 6 Go test suites (engine, presets, flags, invalid regex, highlight precedence, and live UI workflow) pass; total LOC is 1851 (1624 app + 227 tests)."
+}
