@@ -1,0 +1,18 @@
+{
+  "framework": "electron",
+  "version": "45.8.2",
+  "app": "csvlens",
+  "compiled": true,
+  "iterations": 3,
+  "cold_build_sec": 20.672,
+  "incremental_build_sec": 3.228,
+  "binary_size_bytes": 264802304,
+  "project_disk_bytes": 626937856,
+  "loc": 2340,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/electron/csvlens/light.png"
+  ],
+  "notes": "Clean, idiomatic Electron + TypeScript/HTML/CSS build using main-process IPC for 50k-row CSV loading/export (~85ms load in packaged .app) and synchronous virtualized DOM rendering (~31 DOM rows rendered for 50,000 rows, ~1ms filter/sort updates). Packaged into a native darwin-arm64 .app via @electron/packager (app.asar is ~94 KB, but the bundled Chromium/Electron runtime brings the .app to ~252.5 MB and total project disk usage including node_modules/dist/out to ~597.9 MB). Friction encountered: (1) npm 11 install-scripts gating required running node_modules/electron/install.js manually to fetch the Electron binary; (2) 1 TS cast fix (SVGElement); (3) Electron's built-in headless capture works without Playwright/Spectron via BrowserWindow({ show: false, webPreferences: { offscreen: true, backgroundThrottling: false } }) + webContents 'paint' event / capturePage() without stealing focus—light.png and all 50k-row load/search/filter/sort DOM assertions passed headlessly on the packaged .app, though capturing a second post-toggle dark.png frame hit an offscreen invalidate() repaint quirk within the 3-iteration cap so only the verified light.png screenshot is committed."
+}
