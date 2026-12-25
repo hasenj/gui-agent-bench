@@ -1,0 +1,19 @@
+{
+  "framework": "shirei",
+  "version": "v0.11.0",
+  "app": "regexlab",
+  "compiled": true,
+  "iterations": 3,
+  "cold_build_sec": 27.566,
+  "incremental_build_sec": 2.125,
+  "binary_size_bytes": 12369634,
+  "project_disk_bytes": 12431360,
+  "loc": 1542,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/shirei/regexlab/light.png",
+    "screenshots/shirei/regexlab/dark.png"
+  ],
+  "notes": "Pure Go native macOS build (zero CGo) using go.hasen.dev/shirei@v0.11.0. Implements regex pattern input with live syntax error banner, i/m/s flag toggles, 5 built-in presets (loaded with HTTP Access Logs), resizable split panes (editable TextEditor + clickable RichText Highlighted Preview with distinct full-match and capture-group spans, sortable/resizable Matches Table + selected match detail card, Replace template + highlighted live output preview + Copy Result), Light/Dark mode toggle, and summary status bar. All 7 unit & headless interaction tests passed; light.png and dark.png visually verified via Shirei RenderToPNG with zero layout warnings."
+}
