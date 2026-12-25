@@ -1,0 +1,16 @@
+{
+  "framework": "tauri",
+  "version": "2.13.1",
+  "app": "splittrip",
+  "compiled": true,
+  "iterations": 0,
+  "cold_build_sec": 308.08,
+  "incremental_build_sec": 52.51,
+  "binary_size_bytes": 11570808,
+  "project_disk_bytes": 1226338304,
+  "loc": 3853,
+  "headless_self_verified": false,
+  "tests_passed": true,
+  "screenshots": [],
+  "notes": "Built with Tauri v2 (tauri 2.13.1, tauri-plugin-clipboard-manager 2.5.0, @tauri-apps/api 2.13.0, @tauri-apps/cli 2.13.1, Vite 6.4.6, vanilla TypeScript/HTML/CSS). Compiled cleanly into native macOS SplitTrip.app (11.04 MiB, 11,570,808 bytes exact; 11,575,296 bytes on disk) on the first build with 0 fix iterations and 0 compiler warnings. Project disk usage measured via `du -sk runs/tauri/splittrip` right after release build (including node_modules/ and src-tauri/target/) was 1,197,596 KiB (1,226,338,304 bytes). All 11 automated tests passed: 6 Rust unit tests (seeded Kyoto Weekend math, remainder-preserving equal split, exact subset-sum minimum-transfer settlement solver, input validation, JPY formatting, atomic JSON persistence roundtrip) and 5 Vitest frontend tests (JPY formatting, numeric parsing, equal split preview, live custom remainder states, category/payer filtering). Tauri v2 renders inside the native macOS WKWebView and does not provide built-in headless screenshot capture without external browser/WebDriver harnesses (and tauri-driver does not support macOS WKWebView), so headless_self_verified is false."
+}
