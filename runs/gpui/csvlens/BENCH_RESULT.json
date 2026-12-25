@@ -1,0 +1,16 @@
+{
+  "framework": "gpui",
+  "version": "gpui 0.2.2",
+  "app": "csvlens",
+  "compiled": true,
+  "iterations": 2,
+  "cold_build_sec": 349.895,
+  "incremental_build_sec": 3.757,
+  "binary_size_bytes": 6214528,
+  "project_disk_bytes": 1348661248,
+  "loc": 2340,
+  "headless_self_verified": false,
+  "tests_passed": true,
+  "screenshots": [],
+  "notes": "Latest crates.io release gpui 0.3.0 failed to compile on stable rustc 1.99.1 due to unstable std::mem::DropGuard (E0658), requiring a fallback to gpui 0.2.2 (iteration 1). Built purely with gpui 0.2.2 + csv 1.4.0 (no gpui-component dependency). Pros: uniform_list virtualization handles 50,000 rows smoothly, built-in native macOS Open/Save dialogs (prompt_for_paths / prompt_for_new_path), Tailwind-style fluent styling, crisp 6.2 MB native release binary, fast 3.8s incremental rebuilds, and solid in-process TestAppContext/VisualTestContext unit testing (all 3 tests including 50k fixture + GPUI view interactions passed after fixing async event flush in iteration 2). Friction: gpui 0.2.2 lacks built-in text input widgets (required ~310 LOC custom SearchInput), lacks built-in scrollbars for uniform_list (required custom draggable canvas scrollbar), pulls ~720 transitive crates with a ~5m50s cold release build and 1.26 GB release target/ footprint (~3.73 GB once debug test artifacts are also built), and TestWindow::draw is a no-op in gpui 0.2.2 so headless PNG screenshot capture without stealing window focus is unsupported (gpui 0.3.0 adds MetalHeadlessRenderer + capture_screenshot but does not compile on stable rustc 1.99.1)."
+}
