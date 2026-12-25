@@ -1,0 +1,19 @@
+{
+  "framework": "electron",
+  "version": "45.8.2",
+  "app": "splittrip",
+  "compiled": true,
+  "iterations": 1,
+  "cold_build_sec": 5.734,
+  "incremental_build_sec": 1.59,
+  "binary_size_bytes": 264851456,
+  "project_disk_bytes": 613556224,
+  "loc": 3319,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/electron/splittrip/light.png",
+    "screenshots/electron/splittrip/dark.png"
+  ],
+  "notes": "Electron 45.8.2 + TypeScript 5.8 + esbuild 0.28 + @electron/packager 20.3 (darwin-arm64 .app with --asar). Compiled cleanly on initial pass (0 compile errors); 1 visual polish iteration tightened vertical spacing so all 6 seeded expenses, 4 balances, and 3 transfers fit cleanly at 1260x880 and eliminated a dark-mode row background transition mid-capture. Cold build (5.734s) covers tsc --noEmit (1.887s) + esbuild bundle (0.437s) + macOS .app packaging (3.410s); incremental esbuild rebuild is 1.590s. LOC counts src/ (3,319 lines; 3,701 total including 240-line node:test suite and 142-line build/verify scripts). 9/9 unit tests passed (exact bitmask-DP minimum-transfer solver, JPY equal/custom splits, participant rules, atomic JSON persistence). Headless Electron BrowserWindow({ show: false }) + capturePage() verified both light & dark themes, live add-expense DOM flow, settlement recalculation, and disk persistence in both dev and packaged .app binaries."
+}

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;"
+    />
+    <title>splittrip — Kyoto Weekend</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Header -->
+      <header class="app-header">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" stroke-width="2" />
+              <path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <circle cx="16.5" cy="14" r="1.5" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <h1>splittrip</h1>
+              <span class="trip-pill" id="trip-name-pill">Kyoto Weekend</span>
+              <span class="currency-pill">JPY</span>
+            </div>
+            <p class="brand-subtitle" id="header-subtitle">Offline group expense splitter</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary" id="add-expense-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <span>Add Expense</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="reset-sample-btn" title="Restore the seeded Kyoto Weekend sample trip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 3v5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Reset Sample</span>
+          </button>
+          <button type="button" class="btn btn-icon-text" id="theme-toggle" aria-label="Toggle color theme">
+            <span class="theme-icon" id="theme-icon" aria-hidden="true"></span>
+            <span id="theme-label">Dark</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- KPI Strip -->
+      <section class="kpi-strip" aria-label="Trip summary">
+        <div class="kpi-card">
+          <span class="kpi-label">Total Spent</span>
+          <strong class="kpi-value num" id="kpi-total">¥0</strong>
+          <span class="kpi-meta num" id="kpi-expense-count">0 expenses</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Average / Person</span>
+          <strong class="kpi-value num" id="kpi-average">¥0</strong>
+          <span class="kpi-meta num" id="kpi-participant-count">0 participants</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Minimum Transfers</span>
+          <strong class="kpi-value num" id="kpi-transfers">0</strong>
+          <span class="kpi-meta" id="kpi-transfer-meta">Optimal settlement</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Top Spender</span>
+          <strong class="kpi-value" id="kpi-top-spender">—</strong>
+          <span class="kpi-meta num" id="kpi-top-amount">¥0 paid</span>
+        </div>
+      </section>
+
+      <!-- Main Workspace -->
+      <main class="workspace-grid">
+        <!-- Left Column: Expenses + Participants -->
+        <div class="left-column">
+          <section class="card expenses-card" aria-label="Trip expenses">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2>Expenses</h2>
+                <span class="count-badge num" id="filtered-count">0</span>
+              </div>
+              <div class="filter-controls">
+                <label class="sr-only" for="filter-payer">Filter by payer</label>
+                <select id="filter-payer" class="select-input compact">
+                  <option value="ALL">All payers</option>
+                </select>
+                <button type="button" class="btn-link hidden" id="clear-filters-btn">Clear</button>
+              </div>
+            </div>
+
+            <div class="category-filter-bar" id="category-filters" role="tablist" aria-label="Filter by category">
+              <!-- Populated by app.ts -->
+            </div>
+
+            <div class="expense-list" id="expense-list">
+              <!-- Populated by app.ts -->
+            </div>
+          </section>
+
+          <section class="card participants-card" aria-label="Participants">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2>Participants</h2>
+                <span class="count-badge num" id="participants-badge">0</span>
+              </div>
+              <form class="add-participant-form" id="add-participant-form" novalidate>
+                <label class="sr-only" for="new-participant-name">New participant name</label>
+                <input
+                  type="text"
+                  id="new-participant-name"
+                  class="text-input compact"
+                  placeholder="Add person..."
+                  maxlength="32"
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn btn-secondary compact">Add</button>
+              </form>
+            </div>
+            <p class="inline-error hidden" id="participant-error" role="alert"></p>
+            <div class="participants-grid" id="participants-list">
+              <!-- Populated by app.ts -->
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Balances + Settlement Plan -->
+        <div class="right-column">
+          <section class="card balances-card" aria-label="Participant balances">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2>Balances</h2>
+              </div>
+              <div class="balance-legend" aria-hidden="true">
+                <span class="legend-item neg"><span class="legend-dot"></span>Owes</span>
+                <span class="legend-sep">·</span>
+                <span class="legend-item pos"><span class="legend-dot"></span>Owed</span>
+              </div>
+            </div>
+            <div class="balances-list" id="balances-list">
+              <!-- Populated by app.ts -->
+            </div>
+          </section>
+
+          <section class="card settlement-card" aria-label="Settlement plan">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2>Settlement Plan</h2>
+                <span class="count-badge num" id="settlement-badge">0</span>
+              </div>
+              <button type="button" class="btn btn-secondary compact" id="copy-summary-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span id="copy-summary-label">Copy Summary</span>
+              </button>
+            </div>
+            <div class="settlement-list" id="settlement-list">
+              <!-- Populated by app.ts -->
+            </div>
+            <p class="card-footnote" id="settlement-footnote">
+              Auto-saved locally as JSON · Minimum transfers computed from net balances
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Add / Edit Expense Modal -->
+    <div class="modal-backdrop hidden" id="expense-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="modal-title">Add Expense</h2>
+          <button type="button" class="icon-btn" id="close-modal-btn" aria-label="Close modal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="expense-form" class="modal-body" novalidate>
+          <input type="hidden" id="expense-id" />
+
+          <div class="form-row">
+            <div class="form-field flex-2">
+              <label for="expense-desc">Description</label>
+              <input
+                type="text"
+                id="expense-desc"
+                class="text-input"
+                placeholder="e.g. Gion Ramen Dinner"
+                maxlength="80"
+                required
+              />
+              <span class="field-error hidden" id="err-desc"></span>
+            </div>
+
+            <div class="form-field flex-1">
+              <label for="expense-amount">Amount (JPY)</label>
+              <div class="currency-input-wrap">
+                <span class="currency-prefix">¥</span>
+                <input
+                  type="number"
+                  id="expense-amount"
+                  class="text-input num has-prefix"
+                  placeholder="4800"
+                  min="1"
+                  step="1"
+                  inputmode="numeric"
+                  required
+                />
+              </div>
+              <span class="field-error hidden" id="err-amount"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field flex-1">
+              <label for="expense-category">Category</label>
+              <select id="expense-category" class="select-input">
+                <option value="Food">Food</option>
+                <option value="Transit">Transit</option>
+                <option value="Lodging">Lodging</option>
+                <option value="Tickets">Tickets</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-field flex-1">
+              <label for="expense-payer">Paid by</label>
+              <select id="expense-payer" class="select-input"></select>
+              <span class="field-error hidden" id="err-payer"></span>
+            </div>
+
+            <div class="form-field flex-1">
+              <label for="expense-date">Date</label>
+              <input type="date" id="expense-date" class="text-input num" />
+            </div>
+          </div>
+
+          <div class="split-section">
+            <div class="split-header">
+              <span class="split-label">Split Mode</span>
+              <div class="segmented-control" role="radiogroup" aria-label="Split mode">
+                <button type="button" class="segment-btn active" id="mode-equal-btn" data-mode="equal">
+                  Equal split
+                </button>
+                <button type="button" class="segment-btn" id="mode-custom-btn" data-mode="custom">
+                  Custom amounts
+                </button>
+              </div>
+            </div>
+
+            <!-- Equal Split Panel -->
+            <div id="equal-split-panel" class="split-panel">
+              <div class="split-toolbar">
+                <span class="split-hint" id="equal-split-summary">Select participants included in this expense</span>
+                <button type="button" class="btn-link" id="select-all-members-btn">Select all</button>
+              </div>
+              <div class="equal-members-grid" id="equal-members-grid"></div>
+            </div>
+
+            <!-- Custom Split Panel -->
+            <div id="custom-split-panel" class="split-panel hidden">
+              <div class="split-toolbar">
+                <span class="remainder-banner num" id="custom-remainder-banner">
+                  Allocated ¥0 / ¥0
+                </span>
+                <button type="button" class="btn-link" id="fill-equal-custom-btn">Split equally</button>
+              </div>
+              <div class="custom-shares-list" id="custom-shares-list"></div>
+            </div>
+
+            <span class="field-error hidden" id="err-split"></span>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="save-expense-btn">Save Expense</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
