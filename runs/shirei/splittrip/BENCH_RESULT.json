@@ -1,0 +1,19 @@
+{
+  "framework": "shirei",
+  "version": "v0.11.0",
+  "app": "splittrip",
+  "compiled": true,
+  "iterations": 2,
+  "cold_build_sec": 22.452,
+  "incremental_build_sec": 4.377,
+  "binary_size_bytes": 12086034,
+  "project_disk_bytes": 12156928,
+  "loc": 1749,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/shirei/splittrip/light.png",
+    "screenshots/shirei/splittrip/dark.png"
+  ],
+  "notes": "Immediate-mode Go API, built-in Warm/WarmDark color schemes, stock widgets (Select, SegmentedControl, Modal, ConfirmDialog, CheckBox, Badge, TextInputExt, Toast, Lucide icons), DrawCanvas for diverging balance bars, and RequestTextCopy made building a rich native app straightforward (~12.1 MB pure-Go binary, zero CGo). Headless RenderToPNG and RunFrameFn+QueryContainer enabled fast visual and interactive self-verification without a display. Two fix iterations were needed: (1) RenderToPNG and app.SetupWindow take int rather than float32 dimensions, and (2) initial content-based sizing let the left expenses panel push the right Viewport column narrow, clipping balance amounts and the bottom participant input; adding ExtrinsicWidth to the left panel and balancing Grow weights/card padding resolved all clipping cleanly with zero SHIREI_LAYOUT_WARN warnings."
+}
