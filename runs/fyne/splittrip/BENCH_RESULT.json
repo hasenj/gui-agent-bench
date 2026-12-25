@@ -1,0 +1,19 @@
+{
+  "framework": "fyne",
+  "version": "v2.8.5",
+  "app": "splittrip",
+  "compiled": true,
+  "iterations": 1,
+  "cold_build_sec": 25.301,
+  "incremental_build_sec": 3.369,
+  "binary_size_bytes": 32069426,
+  "project_disk_bytes": 32178176,
+  "loc": 2706,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/fyne/splittrip/light.png",
+    "screenshots/fyne/splittrip/dark.png"
+  ],
+  "notes": "Compiled cleanly on first attempt; 1 visual polish iteration tightened right-column vertical spacing so Balances & Travelers and Settlement Plan cards fit cleanly at 1180x760 without bottom clipping. Headless UI verification and light/dark PNG screenshots captured via Fyne's built-in software test driver (fyne.io/fyne/v2/test). Exact integer JPY arithmetic with optimal zero-sum subset-partition minimum-transfer settlement solver. LOC: 2323 prod + 383 test = 2706 total."
+}
