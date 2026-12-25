@@ -1,0 +1,16 @@
+{
+  "framework": "tauri",
+  "version": "@tauri-apps/api@2.13.0 / tauri@2.13.1",
+  "app": "csvlens",
+  "compiled": true,
+  "iterations": 1,
+  "cold_build_sec": 256.59,
+  "incremental_build_sec": 110.70,
+  "binary_size_bytes": 10740767,
+  "project_disk_bytes": 1163689984,
+  "loc": 2692,
+  "headless_self_verified": false,
+  "tests_passed": true,
+  "screenshots": [],
+  "notes": "Compiled and bundled cleanly into a 10.24 MiB macOS .app on iteration 1 with zero warnings. Ergonomics for the Rust+TS split are strong: Rust parses, filters, and numerically sorts the 50,000-row fixture in ~50 ms total (verified by 5 Rust integration tests + 5 Vitest virtualizer/state unit tests), while the vanilla TypeScript/Vite frontend stays tiny (21.5 kB JS, 11.5 kB CSS). Key friction points: (1) heavy dual-toolchain cold build (256.59 s across 387 Rust crates + npm) and large post-build disk footprint (~1.08 GiB including node_modules/ and src-tauri/target/); (2) slow incremental release rebuild (110.70 s after a 1-line comment change in src-tauri/src/lib.rs due to full release re-linking across default staticlib/cdylib/rlib crate types and .app bundling); (3) Tauri v2 lacks built-in headless screenshot capture on macOS (tauri-driver does not support macOS WKWebView) without external harnesses, so headless visual self-verification is unsupported; (4) required explicit v2 capability permissions (dialog:default) and icon generation via `npx tauri icon` for macOS bundling."
+}
