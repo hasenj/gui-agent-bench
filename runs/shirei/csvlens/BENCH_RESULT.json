@@ -1,0 +1,19 @@
+{
+  "framework": "shirei",
+  "version": "v0.11.0",
+  "app": "csvlens",
+  "compiled": true,
+  "iterations": 2,
+  "cold_build_sec": 11.097,
+  "incremental_build_sec": 1.304,
+  "binary_size_bytes": 12628690,
+  "project_disk_bytes": 12689408,
+  "loc": 1333,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/shirei/csvlens/light.png",
+    "screenshots/shirei/csvlens/dark.png"
+  ],
+  "notes": "Compiled cleanly on iteration 1 with zero compiler or SHIREI_LAYOUT_WARN warnings; iteration 2 refined column width heuristics and aligned the Row Inspector header height after inspecting the headless 2x PNG renders. Ergonomics highlights: pure Go immediate-mode API with built-in virtualized TableExt (sortable/resizable columns, keyboard row selection, synchronized horizontal scrolling), SplitPaneExt, SegmentedControl, SelectExt, TextInputExt (with prefix icon and clear button), Badge, FileBrowserModal, DirectoryBrowse, Modal, Toast, and deterministic headless RenderToPNG + RunFrameFn/QueryContainer testing without opening a window or stealing focus. Minor friction: TableExt's default sort copies and sorts the slice each frame unless TableAttrs.OrderRows is supplied with a caller-owned cache (essential for 50k rows), and there is no dedicated native save-file dialog widget so Export Filtered CSV uses Modal + DirectoryBrowse + filename TextInputExt. Source LOC is 1,333 non-empty Go lines across data.go (453), ui.go (663), main.go (77), and csvlens_test.go (140) (1,352 including go.mod)."
+}
