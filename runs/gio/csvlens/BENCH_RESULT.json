@@ -1,0 +1,19 @@
+{
+  "framework": "gio",
+  "version": "v0.10.3",
+  "app": "csvlens",
+  "compiled": true,
+  "iterations": 2,
+  "cold_build_sec": 31.32,
+  "incremental_build_sec": 4.10,
+  "binary_size_bytes": 11631602,
+  "project_disk_bytes": 11710464,
+  "loc": 1961,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/gio/csvlens/light.png",
+    "screenshots/gio/csvlens/dark.png"
+  ],
+  "notes": "Built cleanly on first compile using gioui.org v0.10.3 and gioui.org/x v0.10.3 (explorer for native macOS open/save dialogs). Built-in gioui.org/gpu/headless worked out-of-the-box without stealing focus, enabling fast HiDPI screenshot verification and catching one constraint-propagation bug (badge pills and inspector header inheriting Min constraints) fixed in iteration 2. Strengths: true virtualized scrolling for 50,000 rows (~35ms CSV load, instant search/filter/sort), small ~11.1MB native binary, clean cross-platform GPU rendering, zero external test harnesses needed. Friction: immediate-mode layout closures (nested Flex/Inset/clip/paint) make custom desktop components like resizable table headers, synced horizontal scrollbars, and styled pills fairly verbose (~1,074 non-empty lines in ui.go), and macOS linker emits benign duplicate -lobjc warnings."
+}
