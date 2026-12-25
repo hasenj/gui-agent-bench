@@ -1,0 +1,11 @@
+[package]
+name = "csvlens"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+csv = "1.4.0"
+gpui = "0.2.2"
+
+[dev-dependencies]
+gpui = { version = "0.2.2", features = ["test-support"] }
