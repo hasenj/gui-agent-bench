@@ -1,0 +1,11 @@
+# Generated build artifacts (measured before git commit via scripts/measure.sh)
+target/
+node_modules/
+dist/
+out/
+build/
+*.app/
+*.dmg
+*.exe
+.DS_Store
+__pycache__/
