@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>regexlab</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Titlebar & Toolbar -->
+      <header class="toolbar" id="toolbar">
+        <div class="toolbar-brand">
+          <div class="brand-mark" aria-hidden="true">/.*</div>
+          <div class="brand-text">
+            <span class="brand-name">regexlab</span>
+            <span class="brand-subtitle">Regex &amp; Replace Workbench</span>
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Toggle Light/Dark theme"
+            title="Switch Light / Dark mode"
+          >
+            <span class="theme-icon" id="theme-icon" aria-hidden="true"></span>
+            <span class="theme-label" id="theme-label">Dark</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Pattern, Flags & Presets Section -->
+      <section class="pattern-bar" aria-label="Regular expression controls">
+        <div class="pattern-row">
+          <div class="pattern-input-wrap" id="pattern-input-wrap">
+            <span class="pattern-delim" aria-hidden="true">/</span>
+            <input
+              id="pattern-input"
+              class="pattern-input"
+              type="text"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              placeholder="Enter regular expression pattern…"
+              aria-label="Regular expression pattern"
+            />
+            <span class="pattern-delim pattern-flags-preview" id="flags-preview" aria-hidden="true">/gm</span>
+          </div>
+
+          <div class="flags-group" role="group" aria-label="Regex flags">
+            <button
+              type="button"
+              class="flag-btn"
+              id="flag-i"
+              data-flag="i"
+              aria-pressed="false"
+              title="Case-insensitive (i)"
+            >
+              <span class="flag-key">i</span>
+              <span class="flag-desc">ignore case</span>
+            </button>
+            <button
+              type="button"
+              class="flag-btn"
+              id="flag-m"
+              data-flag="m"
+              aria-pressed="true"
+              title="Multiline: ^ and $ match line boundaries (m)"
+            >
+              <span class="flag-key">m</span>
+              <span class="flag-desc">multiline</span>
+            </button>
+            <button
+              type="button"
+              class="flag-btn"
+              id="flag-s"
+              data-flag="s"
+              aria-pressed="false"
+              title="DotAll: . matches newlines (s)"
+            >
+              <span class="flag-key">s</span>
+              <span class="flag-desc">dotall</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Error Banner -->
+        <div class="error-banner" id="error-banner" role="alert" hidden>
+          <span class="error-badge">SYNTAX ERROR</span>
+          <span class="error-message" id="error-message"></span>
+        </div>
+
+        <!-- Preset Selector Bar -->
+        <div class="presets-row" role="region" aria-label="Built-in presets">
+          <span class="presets-label">Presets</span>
+          <div class="presets-list" id="presets-list"></div>
+        </div>
+      </section>
+
+      <!-- Main Split-Pane Workspace -->
+      <main class="workspace" id="workspace">
+        <!-- Left Pane: Sample Text & Live Highlighted Preview -->
+        <section class="pane pane-left" id="pane-left" aria-label="Sample text and highlighted preview">
+          <div class="subpane subpane-editor">
+            <div class="pane-header">
+              <div class="pane-header-left">
+                <h2 class="pane-title">Sample Text</h2>
+                <span class="pane-meta" id="sample-meta">0 lines · 0 chars</span>
+              </div>
+              <div class="pane-header-right">
+                <button type="button" class="ghost-btn" id="btn-reset-preset" title="Restore active preset">
+                  Reset Preset
+                </button>
+                <button type="button" class="ghost-btn" id="btn-clear-sample" title="Clear sample text">
+                  Clear
+                </button>
+              </div>
+            </div>
+            <textarea
+              id="sample-input"
+              class="sample-textarea"
+              spellcheck="false"
+              placeholder="Paste or type test text / log lines here…"
+              aria-label="Sample text input"
+            ></textarea>
+          </div>
+
+          <div class="subpane subpane-preview">
+            <div class="pane-header">
+              <div class="pane-header-left">
+                <h2 class="pane-title">Highlighted Preview</h2>
+                <div class="group-legend" id="group-legend" aria-label="Capture group color legend"></div>
+              </div>
+              <div class="pane-header-right">
+                <span class="pane-hint" id="preview-hint">Click any match to inspect</span>
+              </div>
+            </div>
+            <div class="preview-scroll" id="preview-scroll">
+              <pre class="highlighted-preview" id="highlighted-preview"></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- Resizable Split Divider -->
+        <div
+          class="split-handle"
+          id="split-handle"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize workspace panes"
+          tabindex="0"
+        ></div>
+
+        <!-- Right Pane: Tabbed Inspector (Matches / Replace) -->
+        <section class="pane pane-right" id="pane-right" aria-label="Matches and replacement inspector">
+          <div class="inspector-tabs" role="tablist">
+            <button
+              type="button"
+              class="tab-btn is-active"
+              id="tab-btn-matches"
+              role="tab"
+              aria-selected="true"
+              aria-controls="tab-panel-matches"
+            >
+              <span>Matches</span>
+              <span class="tab-badge" id="badge-matches">0</span>
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              id="tab-btn-replace"
+              role="tab"
+              aria-selected="false"
+              aria-controls="tab-panel-replace"
+            >
+              <span>Replace</span>
+              <span class="tab-badge" id="badge-replace">0</span>
+            </button>
+          </div>
+
+          <!-- Matches Tab Panel -->
+          <div class="tab-panel is-active" id="tab-panel-matches" role="tabpanel" aria-labelledby="tab-btn-matches">
+            <div class="matches-table-wrap" id="matches-table-wrap">
+              <table class="matches-table">
+                <thead>
+                  <tr>
+                    <th class="col-idx">#</th>
+                    <th class="col-span">Span</th>
+                    <th class="col-match">Full Match</th>
+                    <th class="col-groups">Capture Groups</th>
+                  </tr>
+                </thead>
+                <tbody id="matches-tbody"></tbody>
+              </table>
+              <div class="empty-state" id="matches-empty" hidden>
+                <div class="empty-title" id="matches-empty-title">No matches found</div>
+                <div class="empty-desc" id="matches-empty-desc">
+                  Adjust your pattern, flags, or sample text to see live matches.
+                </div>
+              </div>
+            </div>
+
+            <!-- Selected Match Detail Drawer -->
+            <div class="match-detail" id="match-detail" hidden>
+              <div class="match-detail-header">
+                <div class="match-detail-title">
+                  <span class="detail-badge" id="detail-index">#1</span>
+                  <span class="detail-span" id="detail-span">[0:0]</span>
+                  <span class="detail-full" id="detail-full"></span>
+                </div>
+                <button type="button" class="ghost-btn" id="btn-deselect-match" title="Clear selection">
+                  Close
+                </button>
+              </div>
+              <div class="match-detail-groups" id="detail-groups"></div>
+            </div>
+          </div>
+
+          <!-- Replace Tab Panel -->
+          <div class="tab-panel" id="tab-panel-replace" role="tabpanel" aria-labelledby="tab-btn-replace" hidden>
+            <div class="replace-controls">
+              <div class="pane-header replace-header">
+                <div class="pane-header-left">
+                  <h2 class="pane-title">Replacement Template</h2>
+                </div>
+                <div class="pane-header-right">
+                  <span class="pane-hint">Tokens: <code>$1</code> <code>$&lt;name&gt;</code> <code>$&amp;</code> <code>\n</code> <code>\t</code></span>
+                </div>
+              </div>
+              <textarea
+                id="replace-input"
+                class="replace-textarea"
+                rows="2"
+                spellcheck="false"
+                placeholder="Enter replacement template (e.g. $1 - $2)…"
+                aria-label="Replacement template"
+              ></textarea>
+            </div>
+
+            <div class="replace-output-wrap">
+              <div class="pane-header">
+                <div class="pane-header-left">
+                  <h2 class="pane-title">Replaced Output</h2>
+                  <span class="pane-meta" id="replace-meta">0 replacements</span>
+                </div>
+                <div class="pane-header-right">
+                  <button type="button" class="primary-btn" id="btn-copy-replace">
+                    Copy Result
+                  </button>
+                </div>
+              </div>
+              <div class="replace-preview-scroll">
+                <pre class="replace-output" id="replace-output"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Summary Status Bar -->
+      <footer class="status-bar" aria-label="Regex evaluation summary">
+        <div class="status-left">
+          <span class="status-pill" id="status-state">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-state-text">Ready</span>
+          </span>
+          <span class="status-sep" aria-hidden="true"></span>
+          <span class="status-item" id="status-matches">0 matches</span>
+          <span class="status-sep" aria-hidden="true"></span>
+          <span class="status-item" id="status-groups">0 capture groups</span>
+          <span class="status-sep" aria-hidden="true"></span>
+          <span class="status-item status-mono" id="status-time">0 µs</span>
+        </div>
+        <div class="status-right">
+          <span class="status-item status-mono" id="status-selection"></span>
+          <span class="status-item status-mono" id="status-flags">/gm</span>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>

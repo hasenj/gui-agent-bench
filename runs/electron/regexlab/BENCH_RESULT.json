@@ -1,0 +1,19 @@
+{
+  "framework": "electron",
+  "version": "45.8.2",
+  "app": "regexlab",
+  "compiled": true,
+  "iterations": 2,
+  "cold_build_sec": 5.147,
+  "incremental_build_sec": 0.967,
+  "binary_size_bytes": 264818688,
+  "project_disk_bytes": 615055360,
+  "loc": 3302,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/electron/regexlab/light.png",
+    "screenshots/electron/regexlab/dark.png"
+  ],
+  "notes": "Electron 45.8.2 + TypeScript 7.1.2 (pure tsc dual-config build: NodeNext CJS for main/preload with contextIsolation+sandbox, ESNext ESM for renderer) + @electron/packager 20.3.1 (darwin arm64 .app with asar). Cold build timed clean rm -rf dist out && npm run package (5.147s); incremental build timed npm run build after touching src/renderer.ts (0.967s). 10/10 Node unit tests pass covering regex flags (i/m/s), named & numbered capture groups, exact span indices (d flag), zero-length match safety, lossless nested highlight tokenization, replacement templates, and all 6 built-in presets (defaulting to HTTP Access Logs). Headless verification via BrowserWindow({ show: false }) + webContents.capturePage() verified initial preset (8 matches, 8 capture groups, 64 captured), live highlight spans, live replace preview, inline syntax error banner on invalid regex, and captured light & dark screenshots without stealing focus. Iteration 1 fixed TypeScript 7 moduleResolution (Node -> NodeNext); Iteration 2 fixed mid-transition button shading on theme switch and tuned preview header/log width after visually inspecting both PNGs. LOC = 3302 total across src/ (3048), test/ (186), and scripts/ (68)."
+}
