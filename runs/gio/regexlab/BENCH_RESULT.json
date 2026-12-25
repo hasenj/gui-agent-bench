@@ -1,0 +1,19 @@
+{
+  "framework": "gio",
+  "version": "v0.10.3",
+  "app": "regexlab",
+  "compiled": true,
+  "iterations": 1,
+  "cold_build_sec": 15.17,
+  "incremental_build_sec": 1.64,
+  "binary_size_bytes": 11922338,
+  "project_disk_bytes": 12017664,
+  "loc": 2079,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/gio/regexlab/light.png",
+    "screenshots/gio/regexlab/dark.png"
+  ],
+  "notes": "Compiled on first attempt with 0 compile errors; 1 visual polish pass after inspecting gioui.org/gpu/headless light and dark screenshots (tightened monospace sizing and line spacing so HTTP access log lines fit on single lines without colliding highlights, and added spacing before the trailing /flags suffix). Uses widget.Selectable.Regions for pixel-exact inline full-match and color-coded capture-group highlights ($1-$6), 5 built-in presets, i/m/s flag toggles, clickable match selection, live Replace tab with clipboard copy, Light/Dark theme toggle, and status bar. Total 2079 Go LOC (1861 app + 218 test)."
+}
