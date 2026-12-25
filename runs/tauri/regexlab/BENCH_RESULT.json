@@ -1,0 +1,16 @@
+{
+  "framework": "tauri",
+  "version": "2.13.1",
+  "app": "regexlab",
+  "compiled": true,
+  "iterations": 1,
+  "cold_build_sec": 100.09,
+  "incremental_build_sec": 46.49,
+  "binary_size_bytes": 4010060,
+  "project_disk_bytes": 1087365120,
+  "loc": 2883,
+  "headless_self_verified": false,
+  "tests_passed": true,
+  "screenshots": [],
+  "notes": "Tauri v2.13.1 (Rust regex 1.13.2 backend via IPC commands + vanilla TypeScript/Vite frontend). Initial cold macOS .app release build compiled with zero errors in 100.09s; 1 follow-up iteration changed bundle identifier from dev.regexlab.app to dev.regexlab.desktop to eliminate the macOS .app suffix warning (incremental build 46.49s with release LTO enabled; Vite frontend rebuild 77ms). Release regexlab.app bundle is 4,010,060 bytes (3.82 MiB; du -sk 4,014,080 bytes; Mach-O binary 3,898,864 bytes). project_disk_bytes measured right after release build (1,061,880 KiB including node_modules and src-tauri/target). Verified via 6 Rust unit tests (cargo test --release) + 10 TypeScript Vitest tests (npm test) + tsc --noEmit (all passing). headless_self_verified is false because Tauri v2 uses native macOS WKWebView and does not provide built-in headless screenshot capture without external harnesses (and tauri-driver does not support macOS WKWebView)."
+}

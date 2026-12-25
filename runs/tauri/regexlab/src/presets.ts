@@ -1,0 +1,98 @@
+import type { RegexPreset } from "./types";
+
+export const PRESETS: RegexPreset[] = [
+  {
+    id: "http-access-logs",
+    name: "HTTP Access Logs",
+    description: "Combined Nginx/Apache log lines with named capture groups",
+    pattern: String.raw`^(?<ip>\d{1,3}(?:\.\d{1,3}){3})\s+-\s+(?<user>\S+)\s+\[(?<time>[^\]]+)\]\s+"(?<method>GET|POST|PUT|DELETE|PATCH)\s+(?<path>\S+)\s+HTTP/[\d.]+"\s+(?<status>\d{3})\s+(?<bytes>\d+)`,
+    flags: { i: false, m: true, s: false },
+    replacement: "[$time] $method $path -> HTTP $status ($bytes B) from $ip",
+    sampleText: [
+      '203.0.113.42 - alice [26/Dec/2026:01:12:04 +0000] "GET /api/v2/orders?limit=25 HTTP/2.0" 200 4821',
+      '198.51.100.17 - - [26/Dec/2026:01:12:09 +0000] "POST /api/v2/sessions HTTP/1.1" 201 512',
+      '192.0.2.88 - bob [26/Dec/2026:01:12:15 +0000] "DELETE /api/v2/tokens/99 HTTP/2.0" 404 128',
+      '10.24.0.9 - svc-worker [26/Dec/2026:01:12:22 +0000] "PUT /api/v2/jobs/4102/state HTTP/1.1" 200 1044',
+      "# Healthcheck comment line (intentionally non-matching)",
+      '203.0.113.105 - carol [26/Dec/2026:01:12:31 +0000] "PATCH /api/v2/users/me HTTP/2.0" 200 764',
+      '198.51.100.204 - - [26/Dec/2026:01:12:44 +0000] "GET /static/app.bundle.js HTTP/2.0" 304 0',
+      '192.0.2.15 - dave [26/Dec/2026:01:12:58 +0000] "POST /api/v2/webhooks/stripe HTTP/1.1" 500 2093',
+    ].join("\n"),
+  },
+  {
+    id: "iso-dates-times",
+    name: "ISO Dates & Times",
+    description: "ISO-8601 timestamps with date, clock time, and timezone offset",
+    pattern: String.raw`(?<year>\d{4})-(?<month>0[1-9]|1[0-2])-(?<day>0[1-9]|[12]\d|3[01])(?:[T ](?<hour>[01]\d|2[0-3]):(?<min>[0-5]\d):(?<sec>[0-5]\d)(?<tz>Z|[+-]\d{2}:\d{2})?)?`,
+    flags: { i: false, m: true, s: false },
+    replacement: "$year/$month/$day $hour:$min:$sec $tz",
+    sampleText: [
+      "deploy.started   2026-12-26T01:45:00Z region=us-west-2",
+      "db.snapshot      2026-12-25T23:59:59+09:00 size=42GB",
+      "cert.renewal     2027-03-15 08:30:00-05:00 host=api.regexlab.dev",
+      "audit.archive    2026-11-01 (date-only marker)",
+      "invalid.sample   2026-13-45T25:99:00Z (should not match)",
+    ].join("\n"),
+  },
+  {
+    id: "email-addresses",
+    name: "Email Addresses",
+    description: "Local part, full domain, and top-level domain capture groups",
+    pattern: String.raw`(?<local>[a-zA-Z0-9._%+-]+)@(?<domain>[a-zA-Z0-9.-]+\.(?<tld>[a-zA-Z]{2,}))`,
+    flags: { i: true, m: false, s: false },
+    replacement: "$local [at] $domain",
+    sampleText: [
+      "On-call rotation:",
+      "  Primary:   alice.chen+alerts@infra.acme-corp.io",
+      "  Secondary: bob_kumar@platform.example.com",
+      "  Security:  sec-ops@regexlab.dev",
+      "  Billing:   invoices@eu-west.billing.co.uk",
+      "  Invalid:   missing-domain@ or @no-local.org",
+    ].join("\n"),
+  },
+  {
+    id: "urls",
+    name: "URLs",
+    description: "HTTP(S) scheme, host, optional port, path, and query string",
+    pattern: String.raw`(?<scheme>https?)://(?<host>[a-zA-Z0-9.-]+)(?::(?<port>\d+))?(?<path>/[^\s?#]*)?(?:\?(?<query>[^\s#]*))?`,
+    flags: { i: true, m: false, s: false },
+    replacement: "$scheme://$host$path",
+    sampleText: [
+      "Docs:    https://v2.tauri.app/start/create-project/",
+      "API:     https://api.example.com:8443/v2/releases?channel=stable&limit=10",
+      "Local:   http://localhost:1420/workspace?theme=dark",
+      "Webhook: https://hooks.internal.net/events/build-complete",
+      "Plain:   ftp://files.example.org/pub/archive.tar.gz (ignored by http/https)",
+    ].join("\n"),
+  },
+  {
+    id: "key-value-pairs",
+    name: "Key=Value Pairs",
+    description: "Structured logfmt key=value attributes with quoted or bare values",
+    pattern: String.raw`(?<key>[a-zA-Z_][a-zA-Z0-9_.-]*)=(?:"(?<quoted>[^"]*)"|(?<value>[^\s,;]+))`,
+    flags: { i: false, m: true, s: false },
+    replacement: '"$key": "$quoted$value"',
+    sampleText: [
+      'level=info ts=1766679124 service=checkout latency_ms=18.4 msg="order persisted"',
+      'level=warn ts=1766679129 service=inventory retry=3 sku=SKU-8841 msg="lock contention"',
+      'level=error ts=1766679135 service=payments status=502 provider="stripe-eu" attempt=2',
+    ].join("\n"),
+  },
+  {
+    id: "semver-tags",
+    name: "Semantic Versions",
+    description: "SemVer major, minor, patch, prerelease, and build metadata",
+    pattern: String.raw`v?(?<major>0|[1-9]\d*)\.(?<minor>0|[1-9]\d*)\.(?<patch>0|[1-9]\d*)(?:-(?<prerelease>[0-9A-Za-z.-]+))?(?:\+(?<build>[0-9A-Za-z.-]+))?`,
+    flags: { i: false, m: false, s: false },
+    replacement: "v$major.$minor.$patch",
+    sampleText: [
+      "Released packages:",
+      "  regexlab-core   v2.13.1",
+      "  tauri-runtime   2.13.0-rc.2+build.408",
+      "  ui-kit          v0.9.4-alpha.1",
+      "  legacy-bridge   1.0.0+20261226",
+    ].join("\n"),
+  },
+];
+
+export const DEFAULT_PRESET = PRESETS[0];
