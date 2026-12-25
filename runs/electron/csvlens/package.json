@@ -1,0 +1,22 @@
+{
+  "name": "csvlens",
+  "version": "1.0.0",
+  "description": "Fast local CSV inspector built with Electron and TypeScript",
+  "main": "dist/main.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "compile": "node scripts/build.mjs",
+    "build": "npm run typecheck && npm run compile",
+    "start": "electron .",
+    "test": "node scripts/build-tests.mjs && node --test dist/test/*.test.js",
+    "package": "npm run build && electron-packager . csvlens --platform=darwin --arch=arm64 --out=out --overwrite --ignore='^/(src|test|scripts|dist/test|tsconfig\\.json|BENCH_RESULT\\.json)'",
+    "screenshots": "electron . --capture-screenshots=../../../screenshots/electron/csvlens"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@types/node": "^22.15.0",
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.8.3"
+  }
+}
