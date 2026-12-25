@@ -1,0 +1,19 @@
+{
+  "framework": "gio",
+  "version": "v0.10.3",
+  "app": "splittrip",
+  "compiled": true,
+  "iterations": 1,
+  "cold_build_sec": 13.162,
+  "incremental_build_sec": 1.682,
+  "binary_size_bytes": 12044002,
+  "project_disk_bytes": 12165120,
+  "loc": 2947,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/gio/splittrip/light.png",
+    "screenshots/gio/splittrip/dark.png"
+  ],
+  "notes": "Native macOS Gio v0.10.3 app with seeded Kyoto Weekend trip, local atomic JSON persistence + Reset Sample, participant add/remove validation, Add/Edit/Delete expense modal with Equal & Custom splits (live remainder check), category & payer filtering, centered diverging balance bars, exact subset-sum DP minimum-transfer settlement solver, clipboard copy confirmation, tabular Go Mono numerals, and Light/Dark theme toggle. Compiled cleanly on first attempt; 1 visual iteration replaced a missing dropdown glyph with a vector chevron and aligned the Expenses AMOUNT column header. Verified via gioui.org/gpu/headless offscreen Metal rendering at 2x Retina."
+}
