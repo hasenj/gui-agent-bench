@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "rootDir": ".",
+    "outDir": "dist/renderer"
+  },
+  "include": [
+    "src/engine.ts",
+    "src/presets.ts",
+    "src/highlighter.ts",
+    "src/renderer.ts",
+    "test/engine.test.ts"
+  ]
+}
