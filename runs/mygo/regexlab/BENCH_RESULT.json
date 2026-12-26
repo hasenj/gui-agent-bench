@@ -1,0 +1,19 @@
+{
+  "framework": "mygo",
+  "version": "v1.0.0-beta.16",
+  "app": "regexlab",
+  "compiled": true,
+  "iterations": 2,
+  "cold_build_sec": 5.242,
+  "incremental_build_sec": 0.56,
+  "binary_size_bytes": 16438066,
+  "project_disk_bytes": 16506880,
+  "loc": 1559,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/mygo/regexlab/light.png",
+    "screenshots/mygo/regexlab/dark.png"
+  ],
+  "notes": "Native MyGo UI (github.com/egoist/mygo/ui v1.0.0-beta.16) split-pane regex & replacement workbench with live validation, i/m/s flag toggles, 6 built-in presets (starting on HTTP Access Logs), inline full-match and 6-color capture group highlight preview, clickable Matches inspector, Replace tab with clipboard copy, summary status bar, and Light/Dark theme toggle. Verified headlessly with ui.NewTester (zero untracked reads, zero disposed memos) and visually inspected 2x CPU-rendered light.png and dark.png."
+}
