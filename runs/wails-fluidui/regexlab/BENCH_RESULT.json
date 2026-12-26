@@ -1,0 +1,19 @@
+{
+  "framework": "wails-fluidui",
+  "version": "v3.2.0",
+  "app": "regexlab",
+  "compiled": true,
+  "iterations": 2,
+  "cold_build_sec": 14.806,
+  "incremental_build_sec": 2.212,
+  "binary_size_bytes": 50670594,
+  "project_disk_bytes": 50753536,
+  "loc": 1638,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/wails-fluidui/regexlab/light.png",
+    "screenshots/wails-fluidui/regexlab/dark.png"
+  ],
+  "notes": "Pure Go FluidUI implementation (no WebView/JS) using Borealis light/dark themes, Resizable split pane, custom HighlightPreview with full-match & color-coded capture group spans, Matches/Replace inspector tabs, live validation, 5 built-in presets, and built-in fluidui.NewRenderer headless PNG verification. Compiled cleanly on first attempt; 2 visual polish iterations after inspecting headless screenshots."
+}
