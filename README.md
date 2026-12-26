@@ -150,7 +150,30 @@ Community-contributed runs on additional frameworks or agents live here rather t
 
 Every community submission includes explicit contributor attribution (`@github`), an affiliation/disclaimer (mirroring the Shirei disclosure at the top of this README), and the exact hardware/toolchain used. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the `runs/<framework>/SUBMISSION.json` format.
 
-*(Community entries will appear below as PRs are merged.)*
+### MyGo native UI `v1.0.0-beta.16`
+
+- **Contributor:** [`@veverkap`](https://github.com/veverkap)
+- **Affiliation:** User of MyGo, not a maintainer.
+- **Stack:** [MyGo](https://mygo.run/) with its native Go UI, no WebView or JavaScript frontend
+- **Hardware and toolchain:** Apple M5 Max · macOS 27.3.1 · Go 1.27.4
+- **Go version:** **Requires Go >= 1.27.3**, the minimum MyGo `v1.0.0-beta.16` needs, which is newer than the baseline's Go 1.26.6. The `csvlens` and `splittrip` `go.mod` files declared `go 1.27.4` when the runs were measured and now declare `go 1.27.3`.
+- **Agent:** Antigravity with default settings, three concurrent runs in isolated T3 worktrees. Agent time runs from T3 request to completion.
+- **Data:** [`SUBMISSION.json`](runs/mygo/SUBMISSION.json), [source and results](runs/mygo/), and dispatch prompts for [`csvlens`](prompts/dispatch/csvlens-mygo.txt), [`splittrip`](prompts/dispatch/splittrip-mygo.txt), [`regexlab`](prompts/dispatch/regexlab-mygo.txt)
+
+| App | Fix Iters | Agent Time | Cold Build | Incr Build | Binary | Shared Disk | Per-Project Disk | Source LOC | Headless PNG | Tests |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: |
+| `csvlens` | 3 | 6m 53s | 5.9 s | 0.7 s | 16.0 MiB | 377.3 MiB | 16.1 MiB | 1,346 | ✅ Light + Dark | ✅ |
+| `splittrip` | 3 | 8m 47s | 5.5 s | 0.7 s | 15.7 MiB | 377.3 MiB | 15.8 MiB | 2,488 | ✅ Light + Dark | ✅ |
+| `regexlab` | 2 | 7m 28s | 5.2 s | 0.6 s | 15.7 MiB | 377.3 MiB | 15.7 MiB | 1,559 | ✅ Light + Dark | ✅ |
+| **Average** | 2.7 | **7m 43s** | **5.5 s** | **0.6 s** | **15.8 MiB** | **377.3 MiB** | **15.9 MiB** | **1,798** | **3/3** | **3/3** |
+
+Shared disk is the isolated `csvlens` module cache (142.1 MiB) plus build cache (235.2 MiB).
+
+| App | Light | Dark |
+| --- | :---: | :---: |
+| `csvlens` | ![MyGo csvlens light](screenshots/mygo/csvlens/light.png) | ![MyGo csvlens dark](screenshots/mygo/csvlens/dark.png) |
+| `splittrip` | ![MyGo splittrip light](screenshots/mygo/splittrip/light.png) | ![MyGo splittrip dark](screenshots/mygo/splittrip/dark.png) |
+| `regexlab` | ![MyGo regexlab light](screenshots/mygo/regexlab/light.png) | ![MyGo regexlab dark](screenshots/mygo/regexlab/dark.png) |
 
 ---
 

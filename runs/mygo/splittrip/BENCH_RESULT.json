@@ -1,0 +1,19 @@
+{
+  "framework": "mygo",
+  "version": "v1.0.0-beta.16",
+  "app": "splittrip",
+  "compiled": true,
+  "iterations": 3,
+  "cold_build_sec": 5.451,
+  "incremental_build_sec": 0.669,
+  "binary_size_bytes": 16495842,
+  "project_disk_bytes": 16592896,
+  "loc": 2488,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/mygo/splittrip/light.png",
+    "screenshots/mygo/splittrip/dark.png"
+  ],
+  "notes": "Pure Go native UI using github.com/egoist/mygo/ui v1.0.0-beta.16 with no WebView or JS. Features seeded Kyoto Weekend (JPY) trip with local JSON persistence and Reset Sample, participant CRUD with validation, Add/Edit/Delete expense modal supporting Equal split and Custom amounts with live remainder check, category/payer filters, centered bidirectional balance bars with tabular numerals, exact minimum-transfer settlement via bitmask zero-sum subset DP, clipboard copy with visual confirmation, and warm light/dark theme toggle. Verified headlessly via ui.NewTester (7/7 tests passing with zero untracked reads, owned writes, or static effects) and inspected 2x CPU-rendered light.png and dark.png screenshots."
+}

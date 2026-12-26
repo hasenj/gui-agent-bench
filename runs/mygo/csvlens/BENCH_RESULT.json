@@ -1,0 +1,19 @@
+{
+  "framework": "mygo",
+  "version": "v1.0.0-beta.16",
+  "app": "csvlens",
+  "compiled": true,
+  "iterations": 3,
+  "cold_build_sec": 5.902,
+  "incremental_build_sec": 0.720,
+  "binary_size_bytes": 16810034,
+  "project_disk_bytes": 16863232,
+  "loc": 1346,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/mygo/csvlens/light.png",
+    "screenshots/mygo/csvlens/dark.png"
+  ],
+  "notes": "Native MyGo UI (github.com/egoist/mygo/ui) with virtualized ui.Table over 50,000 rows, numeric-aware ascending/descending header sort, resizable columns, live search across all columns, dynamic categorical status filter dropdown, Export Filtered CSV and Open CSV native file dialogs, resizable Row Detail Inspector split pane with clipboard copy, and Light/Dark theme toggle. Verified headlessly via ui.NewTester (zero untracked reads, owned writes, or disposed memos) and visually inspected CPU-rendered 2x PNG screenshots in both light and dark modes (1 compile fix + 2 visual column-sizing polish iterations)."
+}
