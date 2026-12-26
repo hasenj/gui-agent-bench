@@ -1,0 +1,37 @@
+{
+  "framework": "wails-fluidui",
+  "display_name": "Wails FluidUI v3.2.0",
+  "contributor": "@veverkap",
+  "affiliation": "independent (no affiliation with Wails)",
+  "environment": "Apple M5 Max · macOS 27.3.1 · Go 1.27.4",
+  "agent": "Antigravity (default settings, 3 concurrent T3 worktrees)",
+  "shared_disk_mib": {
+    "gomodcache_mib": 289.7,
+    "gocache_mib": 352.5,
+    "total_mib": 642.2,
+    "label": "642.2 MiB (Go mod+build cache)"
+  },
+  "runs": {
+    "csvlens": {
+      "started_at_ms": 1798257538416,
+      "settled_at_ms": 1798258122144,
+      "agent_completion_sec": 583.7,
+      "dispatch_id": "d4e4dbb3-b833-4155-b5d1-ce81a20980e4",
+      "model": "gemini-4-neon-high"
+    },
+    "splittrip": {
+      "started_at_ms": 1798257544093,
+      "settled_at_ms": 1798258115701,
+      "agent_completion_sec": 571.6,
+      "dispatch_id": "89d30443-72fc-486a-9ddd-5b22410d3485",
+      "model": "gemini-4-neon-high"
+    },
+    "regexlab": {
+      "started_at_ms": 1798257548447,
+      "settled_at_ms": 1798258112788,
+      "agent_completion_sec": 564.3,
+      "dispatch_id": "2056f5fc-5f69-480a-8ddc-c9d0cbf87cef",
+      "model": "gemini-4-neon-high"
+    }
+  }
+}
