@@ -1,0 +1,145 @@
+{
+  "note": "End-to-end wall-clock duration from Orca worker dispatch start to worker_done completion (includes docs lookup, coding, building, tests, self-driven fix iterations, and headless visual verification; up to 4 concurrent workers on Apple M2).",
+  "runs": {
+    "electron/csvlens": {
+      "agent_completion_sec": 714.1,
+      "dispatch_id": "ctx_f2c423f9f8f6",
+      "settled_at_ms": 1798216368131,
+      "started_at_ms": 1798215654000
+    },
+    "electron/regexlab": {
+      "agent_completion_sec": 459.0,
+      "dispatch_id": "ctx_e90464d46c9e",
+      "settled_at_ms": 1798218020033,
+      "started_at_ms": 1798217561000
+    },
+    "electron/splittrip": {
+      "agent_completion_sec": 542.3,
+      "dispatch_id": "ctx_133ceb3d0fa2",
+      "settled_at_ms": 1798216986287,
+      "started_at_ms": 1798216444000
+    },
+    "fyne/csvlens": {
+      "agent_completion_sec": 560.8,
+      "dispatch_id": "ctx_bfac25c00620",
+      "settled_at_ms": 1798215751818,
+      "started_at_ms": 1798215191000
+    },
+    "fyne/regexlab": {
+      "agent_completion_sec": 549.8,
+      "dispatch_id": "ctx_13cc5eba091d",
+      "settled_at_ms": 1798217545789,
+      "started_at_ms": 1798216996000
+    },
+    "fyne/splittrip": {
+      "agent_completion_sec": 430.1,
+      "dispatch_id": "ctx_c7576062adee",
+      "settled_at_ms": 1798216657120,
+      "started_at_ms": 1798216227000
+    },
+    "gio/csvlens": {
+      "agent_completion_sec": 448.9,
+      "dispatch_id": "ctx_0f022df2afdf",
+      "settled_at_ms": 1798215639896,
+      "started_at_ms": 1798215191000
+    },
+    "gio/regexlab": {
+      "agent_completion_sec": 487.1,
+      "dispatch_id": "ctx_3efe4b3a1a3c",
+      "settled_at_ms": 1798217846083,
+      "started_at_ms": 1798217359000
+    },
+    "gio/splittrip": {
+      "agent_completion_sec": 440.1,
+      "dispatch_id": "ctx_0fe7df96fdd3",
+      "settled_at_ms": 1798216821107,
+      "started_at_ms": 1798216381000
+    },
+    "gpui/csvlens": {
+      "agent_completion_sec": 1244.8,
+      "dispatch_id": "ctx_e6bfd29fac15",
+      "settled_at_ms": 1798216435801,
+      "started_at_ms": 1798215191000
+    },
+    "gpui/regexlab": {
+      "agent_completion_sec": 775.1,
+      "dispatch_id": "ctx_50640dad1785",
+      "settled_at_ms": 1798218538144,
+      "started_at_ms": 1798217763000
+    },
+    "gpui/splittrip": {
+      "agent_completion_sec": 1275.9,
+      "dispatch_id": "ctx_7927692a7019",
+      "settled_at_ms": 1798217741856,
+      "started_at_ms": 1798216466000
+    },
+    "shirei/csvlens": {
+      "agent_completion_sec": 331.8,
+      "dispatch_id": "ctx_524b7cda66c1",
+      "settled_at_ms": 1798215522813,
+      "started_at_ms": 1798215191000
+    },
+    "shirei/regexlab": {
+      "agent_completion_sec": 457.2,
+      "dispatch_id": "ctx_cb0464c3b557",
+      "settled_at_ms": 1798217348212,
+      "started_at_ms": 1798216891000
+    },
+    "shirei/splittrip": {
+      "agent_completion_sec": 437.0,
+      "dispatch_id": "ctx_c4477ad84e17",
+      "settled_at_ms": 1798216206046,
+      "started_at_ms": 1798215769000
+    },
+    "tauri/csvlens": {
+      "agent_completion_sec": 875.1,
+      "dispatch_id": "ctx_4c2906311450",
+      "settled_at_ms": 1798216418110,
+      "started_at_ms": 1798215543000
+    },
+    "tauri/regexlab": {
+      "agent_completion_sec": 577.8,
+      "dispatch_id": "ctx_1ba10d54ee3e",
+      "settled_at_ms": 1798218175816,
+      "started_at_ms": 1798217598000
+    },
+    "tauri/splittrip": {
+      "agent_completion_sec": 907.1,
+      "dispatch_id": "ctx_5abb33b3abe8",
+      "settled_at_ms": 1798217586070,
+      "started_at_ms": 1798216679000
+    }
+  },
+  "shared_disk_mib": {
+    "electron": {
+      "label": "N/A (per-project node_modules/)",
+      "total_mib": null
+    },
+    "fyne": {
+      "gocache_mib": 265.6,
+      "gomodcache_mib": 232.0,
+      "label": "497.6 MiB (Go mod+build cache)",
+      "total_mib": 497.6
+    },
+    "gio": {
+      "gocache_mib": 104.4,
+      "gomodcache_mib": 120.2,
+      "label": "224.6 MiB (Go mod+build cache)",
+      "total_mib": 224.6
+    },
+    "gpui": {
+      "label": "N/A (per-project target/)",
+      "total_mib": null
+    },
+    "shirei": {
+      "gocache_mib": 134.1,
+      "gomodcache_mib": 114.5,
+      "label": "248.6 MiB (Go mod+build cache)",
+      "total_mib": 248.6
+    },
+    "tauri": {
+      "label": "N/A (per-project target/ + node_modules/)",
+      "total_mib": null
+    }
+  }
+}

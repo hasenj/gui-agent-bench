@@ -11,23 +11,34 @@ python3 - <<'PY'
 import json, glob, statistics
 
 rows = [json.load(open(p)) for p in sorted(glob.glob("runs/*/*/BENCH_RESULT.json"))]
+timing = json.load(open("harness_timing.json"))
 fws = ["shirei", "gio", "fyne", "gpui", "tauri", "electron"]
-apps = ["csvlens", "splittrip", "regexlab"]
+
+def fmt_dur(sec):
+    m = int(sec // 60)
+    s = int(round(sec % 60))
+    if s == 60:
+        m += 1
+        s = 0
+    return f"{m}m {s:02d}s"
 
 print(f"Loaded {len(rows)} benchmark result files.\n")
-print("| Framework | Compiled | Tests | Headless PNG | Avg Cold (s) | Avg Incr (s) | Avg Binary (MiB) | Avg Per-Project Disk (MiB) | Avg LOC |")
-print("| --- | :---: | :---: | :---: | ---: | ---: | ---: | ---: | ---: |")
+print("| Framework | Compiled | Tests | Headless PNG | Avg Agent Time | Avg Cold (s) | Avg Incr (s) | Avg Binary (MiB) | Shared Disk | Avg Per-Project Disk (MiB) | Avg LOC |")
+print("| --- | :---: | :---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
 for fw in fws:
     rs = [r for r in rows if r["framework"] == fw]
     comp = sum(1 for r in rs if r.get("compiled"))
     tests = sum(1 for r in rs if r.get("tests_passed"))
     hl = sum(1 for r in rs if r.get("headless_self_verified"))
+    agent_sec = statistics.mean(float(timing["runs"][f"{fw}/{r['app']}"]["agent_completion_sec"]) for r in rs)
     cold = statistics.mean(float(r["cold_build_sec"]) for r in rs)
     incr = statistics.mean(float(r["incremental_build_sec"]) for r in rs)
     bin_mib = statistics.mean(float(r["binary_size_bytes"]) / 1048576.0 for r in rs)
     disk_mib = statistics.mean(float(r["project_disk_bytes"]) / 1048576.0 for r in rs)
     loc = statistics.mean(int(r["loc"]) for r in rs)
-    print(f"| {fw} | {comp}/{len(rs)} | {tests}/{len(rs)} | {hl}/{len(rs)} | {cold:.1f} | {incr:.1f} | {bin_mib:.1f} | {disk_mib:.1f} | {loc:.0f} |")
+    sd = timing["shared_disk_mib"][fw]["total_mib"]
+    sd_str = f"{sd:.1f} MiB" if sd is not None else "N/A"
+    print(f"| {fw} | {comp}/{len(rs)} | {tests}/{len(rs)} | {hl}/{len(rs)} | {fmt_dur(agent_sec)} | {cold:.1f} | {incr:.1f} | {bin_mib:.1f} | {sd_str} | {disk_mib:.1f} | {loc:.0f} |")
 PY
 
 if [[ "${1:-}" == "--go-caches" ]]; then
