@@ -1,0 +1,16 @@
+You are participating in an independent, blind cross-platform GUI benchmark. Build the desktop application specified in `prompts/csvlens.md` inside `runs/mygo/csvlens/` using **MyGo native UI (`github.com/egoist/mygo v1.0.0-beta.16`)**.
+
+Use github.com/egoist/mygo/ui for the entire interface. Do not use a WebView or a JavaScript frontend. Keep go.mod and main.go at the app root. Do not inspect other benchmark implementations or results.
+
+### Strict Fairness & Isolation Rules
+1. Use **ONLY public documentation** (https://mygo.run/docs/ui.md, https://mygo.run/llms.txt and https://pkg.go.dev/github.com/egoist/mygo@v1.0.0-beta.16/ui, and standard language package caches).
+2. **NEVER read or access any local framework checkouts or directories outside this git worktree** (except standard package/build caches).
+3. Always run Go commands with `GOWORK=off`.
+4. Maximum **3 compile/visual/runtime fix iterations** after initial implementation.
+
+### Build, Verify & Measure
+1. Read `prompts/csvlens.md` and implement `csvlens` cleanly in `runs/mygo/csvlens/`.
+2. Build with `GOWORK=off go build .`, run `GOWORK=off go test ./...`, and if the framework supports built-in headless PNG screenshot capture without stealing desktop focus or external browser/WebDriver harnesses, save `screenshots/mygo/csvlens/light.png` & `dark.png` and visually inspect them (otherwise record `headless_self_verified: false` honestly).
+3. Run `./scripts/measure-run.sh mygo csvlens` with the `--build` flag from the repository root. Use its printed measurements to write `runs/mygo/csvlens/BENCH_RESULT.json` with:
+   `framework`, `version`, `app`, `compiled`, `iterations`, `cold_build_sec`, `incremental_build_sec`, `binary_size_bytes`, `project_disk_bytes` (measured immediately after build, before removing untracked build artifacts), `loc` (non-empty source lines excluding lockfiles), `headless_self_verified`, `tests_passed`, `screenshots`, `notes`.
+4. Rerun the measurement script without --build to validate the result. Remove compiled binaries / untracked build folders before committing; commit source code, lockfiles, `BENCH_RESULT.json`, and any screenshots on this branch.
