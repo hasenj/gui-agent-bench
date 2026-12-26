@@ -1,0 +1,37 @@
+{
+  "framework": "mygo",
+  "display_name": "MyGo v1.0.0-beta.16 (native UI)",
+  "contributor": "@veverkap",
+  "affiliation": "user of MyGo; not a maintainer",
+  "environment": "Apple M5 Max · macOS 27.3.1 · Go 1.27.4",
+  "agent": "Antigravity (default settings, 3 concurrent T3 worktrees)",
+  "shared_disk_mib": {
+    "gomodcache_mib": 142.1,
+    "gocache_mib": 235.2,
+    "total_mib": 377.3,
+    "label": "377.3 MiB (Go mod+build cache)"
+  },
+  "runs": {
+    "csvlens": {
+      "started_at_ms": 1798261310143,
+      "settled_at_ms": 1798261723135,
+      "agent_completion_sec": 413.0,
+      "dispatch_id": "14b0db73-7607-4867-8e35-b9bc35551537",
+      "model": "gemini-4-neon-high"
+    },
+    "splittrip": {
+      "started_at_ms": 1798261315165,
+      "settled_at_ms": 1798261841924,
+      "agent_completion_sec": 526.8,
+      "dispatch_id": "970a4166-a2d5-439f-870c-14ff1091397c",
+      "model": "gemini-4-neon-high"
+    },
+    "regexlab": {
+      "started_at_ms": 1798261320778,
+      "settled_at_ms": 1798261768563,
+      "agent_completion_sec": 447.8,
+      "dispatch_id": "ab976cdc-7559-42fa-93cf-56f33c477803",
+      "model": "gemini-4-neon-high"
+    }
+  }
+}
