@@ -1,0 +1,19 @@
+{
+  "framework": "wails-fluidui",
+  "version": "v3.2.0",
+  "app": "splittrip",
+  "compiled": true,
+  "iterations": 2,
+  "cold_build_sec": 14.748,
+  "incremental_build_sec": 2.588,
+  "binary_size_bytes": 51986610,
+  "project_disk_bytes": 52092928,
+  "loc": 2147,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/wails-fluidui/splittrip/light.png",
+    "screenshots/wails-fluidui/splittrip/dark.png"
+  ],
+  "notes": "Pure Go Wails v3.2.0 FluidUI desktop app (no WebView or JS). Seeded Kyoto Weekend trip (4 people, 6 JPY expenses) with atomic local JSON persistence, Reset Sample, participant add/remove validation, Add/Edit/Delete expense modal supporting Equal Split and Custom Amounts with live remainder check, category/payer filtering, custom diverging horizontal balance bars, exact DP subset-partition minimum-transfer settlement, clipboard summary export, and warm light/dark theme toggle. Headless PNG screenshots rendered directly via fluidui.NewRenderer and visually inspected across 2 layout polish iterations; all 5 Go tests pass."
+}

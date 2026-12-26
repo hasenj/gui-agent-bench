@@ -175,6 +175,31 @@ Shared disk is the isolated `csvlens` module cache (142.1 MiB) plus build cache 
 | `splittrip` | ![MyGo splittrip light](screenshots/mygo/splittrip/light.png) | ![MyGo splittrip dark](screenshots/mygo/splittrip/dark.png) |
 | `regexlab` | ![MyGo regexlab light](screenshots/mygo/regexlab/light.png) | ![MyGo regexlab dark](screenshots/mygo/regexlab/dark.png) |
 
+### Wails FluidUI `v3.2.0`
+
+- **Contributor:** [`@veverkap`](https://github.com/veverkap)
+- **Affiliation:** Independent. The contributor has no affiliation with Wails.
+- **Stack:** [Wails FluidUI](https://v3.wails.io/experimental/fluidui/), native Go UI with no WebView or JavaScript frontend
+- **Hardware and toolchain:** Apple M5 Max · macOS 27.3.1 · Go 1.27.4
+- **Go version:** The `go.mod` files declare `go 1.26.0`, the minimum Wails `v3.2.0` needs. They declared `go 1.27.4` when the runs were measured.
+- **Agent:** Antigravity with default settings, three concurrent runs in isolated T3 worktrees. Agent time runs from T3 request to completion.
+- **Data:** [`SUBMISSION.json`](runs/wails-fluidui/SUBMISSION.json), [source and results](runs/wails-fluidui/), and dispatch prompts for [`csvlens`](prompts/dispatch/csvlens-wails-fluidui.txt), [`splittrip`](prompts/dispatch/splittrip-wails-fluidui.txt), [`regexlab`](prompts/dispatch/regexlab-wails-fluidui.txt)
+
+| App | Fix Iters | Agent Time | Cold Build | Incr Build | Binary | Shared Disk | Per-Project Disk | Source LOC | Headless PNG | Tests |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: |
+| `csvlens` | 3 | 9m 44s | 16.4 s | 3.1 s | 47.3 MiB | 642.2 MiB | 47.4 MiB | 1,929 | ✅ Light + Dark | ✅ |
+| `splittrip` | 2 | 9m 32s | 14.7 s | 2.6 s | 49.6 MiB | 642.2 MiB | 49.7 MiB | 2,147 | ✅ Light + Dark | ✅ |
+| `regexlab` | 2 | 9m 24s | 14.8 s | 2.2 s | 48.3 MiB | 642.2 MiB | 48.4 MiB | 1,638 | ✅ Light + Dark | ✅ |
+| **Average** | 2.3 | **9m 33s** | **15.3 s** | **2.6 s** | **48.4 MiB** | **642.2 MiB** | **48.5 MiB** | **1,905** | **3/3** | **3/3** |
+
+Shared disk is the isolated `csvlens` module cache (289.7 MiB) plus build cache (352.5 MiB).
+
+| App | Light | Dark |
+| --- | :---: | :---: |
+| `csvlens` | ![Wails FluidUI csvlens light](screenshots/wails-fluidui/csvlens/light.png) | ![Wails FluidUI csvlens dark](screenshots/wails-fluidui/csvlens/dark.png) |
+| `splittrip` | ![Wails FluidUI splittrip light](screenshots/wails-fluidui/splittrip/light.png) | ![Wails FluidUI splittrip dark](screenshots/wails-fluidui/splittrip/dark.png) |
+| `regexlab` | ![Wails FluidUI regexlab light](screenshots/wails-fluidui/regexlab/light.png) | ![Wails FluidUI regexlab dark](screenshots/wails-fluidui/regexlab/dark.png) |
+
 ---
 
 ## Reproducing & Extending the Benchmark
