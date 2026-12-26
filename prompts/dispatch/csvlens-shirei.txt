@@ -1,0 +1,28 @@
+You are participating in an independent, blind cross-platform GUI benchmark. Build the desktop application specified in `prompts/csvlens.md` inside `runs/shirei/csvlens/` using **Shirei (`go.hasen.dev/shirei@v0.11.0`)**.
+
+### Strict Fairness & Isolation Rules
+1. Use **ONLY public documentation** (e.g., `https://github.com/hasenj/go-shirei`, `https://judi.systems/shirei/agents.md`, `https://judi.systems/shirei/SKILL.md`, `https://pkg.go.dev/go.hasen.dev/shirei@v0.11.0`, and downloaded Go module cache).
+2. **NEVER read or access `/Users/hasen/code`, `/Users/hasen/.orca`, or any directory outside this git worktree** (except standard Go module/build caches).
+3. Always run Go commands with `GOWORK=off` so dependencies resolve strictly from the public Go module proxy (`go.hasen.dev/shirei@v0.11.0`).
+4. Maximum **3 compile/visual/runtime fix iterations** after initial implementation. Count accurately how many iterations were needed.
+
+### Build, Verify & Measure
+1. Read `prompts/csvlens.md` and implement `csvlens` cleanly in `runs/shirei/csvlens/`.
+2. Compile a native macOS binary (`runs/shirei/csvlens/csvlens`), run `go test ./...`, and use Shirei's built-in headless snapshot rendering (if supported by the public docs) to save `screenshots/shirei/csvlens/light.png` and `screenshots/shirei/csvlens/dark.png` showing the loaded 50,000-row `fixtures/sample_50k.csv` table, and visually inspect both PNGs.
+3. Measure and record in `runs/shirei/csvlens/BENCH_RESULT.json`:
+   - `framework`: `"shirei"`
+   - `version`: exact version from `go.mod`
+   - `app`: `"csvlens"`
+   - `compiled`: true/false
+   - `iterations`: integer (1..3)
+   - `cold_build_sec`: clean build time in seconds (with `GOCACHE=$(mktemp -d)`)
+   - `incremental_build_sec`: rebuild time after touching 1 comment in `main.go`
+   - `binary_size_bytes`: size of compiled native binary
+   - `project_disk_bytes`: total directory size (`du -sk runs/shirei/csvlens` * 1024) right after build (before removing the binary for git)
+   - `loc`: non-empty lines of source code (excluding `go.sum`)
+   - `headless_self_verified`: true/false (whether you rendered & visually inspected real UI screenshots headlessly without stealing focus or installing external browser harnesses)
+   - `tests_passed`: true/false
+   - `screenshots`: list of saved relative PNG paths
+   - `notes`: honest summary of ergonomics & any friction encountered
+4. Remove the compiled binary (`runs/shirei/csvlens/csvlens`) before committing so only source code, `go.mod`/`go.sum`, `BENCH_RESULT.json`, and `screenshots/shirei/csvlens/*.png` are committed on this branch. Report your `BENCH_RESULT.json` summary!
+Placement: this machine (local), the user's repo is local.

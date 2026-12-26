@@ -1,0 +1,27 @@
+You are participating in an independent, blind cross-platform GUI benchmark. Build the desktop application specified in `prompts/csvlens.md` inside `runs/gpui/csvlens/` using **GPUI (Rust, Zed — `gpui` + optionally `gpui-component` from crates.io)**.
+
+### Strict Fairness & Isolation Rules
+1. Use **ONLY public documentation** (e.g., `https://crates.io/crates/gpui`, `https://crates.io/crates/gpui-component`, `https://docs.rs/gpui`, `https://github.com/zed-industries/zed`, and downloaded Cargo registry cache).
+2. **NEVER read or access `/Users/hasen/code`, `/Users/hasen/.orca`, or any directory outside this git worktree** (except standard Cargo caches).
+3. Maximum **3 compile/visual/runtime fix iterations** after initial implementation. Count accurately how many iterations were needed.
+
+### Build, Verify & Measure
+1. Read `prompts/csvlens.md` and implement `csvlens` cleanly in `runs/gpui/csvlens/` using Rust + `gpui` (and `gpui-component` if helpful).
+2. Compile a native macOS release binary (`cargo build --release`), run `cargo test`, and if GPUI supports headless PNG screenshot rendering without stealing window focus or external harnesses, save `screenshots/gpui/csvlens/light.png` and `screenshots/gpui/csvlens/dark.png` and visually inspect them (otherwise record `headless_self_verified: false` honestly).
+3. Measure and record in `runs/gpui/csvlens/BENCH_RESULT.json`:
+   - `framework`: `"gpui"`
+   - `version`: exact `gpui` (and `gpui-component` if used) version from `Cargo.lock`
+   - `app`: `"csvlens"`
+   - `compiled`: true/false
+   - `iterations`: integer (1..3)
+   - `cold_build_sec`: clean release build time in seconds (`cargo clean` then `cargo build --release`, or record initial cold build time)
+   - `incremental_build_sec`: incremental release rebuild time after touching 1 comment in `src/main.rs`
+   - `binary_size_bytes`: size of compiled `target/release/csvlens` binary
+   - `project_disk_bytes`: total directory size (`du -sk runs/gpui/csvlens` * 1024) right after build — **specifically including `target/`** so disk footprint is measured honestly!
+   - `loc`: non-empty lines of source code (excluding `Cargo.lock` and `target/`)
+   - `headless_self_verified`: true/false
+   - `tests_passed`: true/false
+   - `screenshots`: list of saved relative PNG paths (empty if unsupported)
+   - `notes`: honest summary of ergonomics & any friction encountered
+4. Note `.gitignore` already ignores `target/`; commit `Cargo.toml`, `Cargo.lock`, `src/`, `BENCH_RESULT.json`, and any screenshots cleanly on this branch. Report your `BENCH_RESULT.json` summary!
+Placement: this machine (local), the user's repo is local.

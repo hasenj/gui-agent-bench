@@ -1,0 +1,14 @@
+You are participating in an independent, blind cross-platform GUI benchmark. Build the desktop application specified in `prompts/splittrip.md` inside `runs/gio/splittrip/` using **Gio (`gioui.org@latest`)**.
+
+### Strict Fairness & Isolation Rules
+1. Use **ONLY public documentation** (`https://gioui.org/`, `https://pkg.go.dev/gioui.org`, `https://git.sr.ht/~eliasnaur/gio`, and downloaded Go module cache).
+2. **NEVER read or access `/Users/hasen/code`, `/Users/hasen/.orca`, or any directory outside this git worktree** (except standard Go caches).
+3. Always run Go commands with `GOWORK=off`.
+4. Maximum **3 compile/visual/runtime fix iterations** after initial implementation.
+
+### Build, Verify & Measure
+1. Read `prompts/splittrip.md` and implement `splittrip` cleanly in `runs/gio/splittrip/`.
+2. Compile a native macOS binary (`runs/gio/splittrip/splittrip`), run `go test ./...`, and if Gio's built-in `gpu/headless` supports headless rendering/screenshots without stealing focus or external harnesses, save `screenshots/gio/splittrip/light.png` & `dark.png` and inspect them (otherwise record `headless_self_verified: false` honestly).
+3. Record in `runs/gio/splittrip/BENCH_RESULT.json`: `framework` (`"gio"`), `version`, `app` (`"splittrip"`), `compiled`, `iterations`, `cold_build_sec` (`GOCACHE=$(mktemp -d)`), `incremental_build_sec`, `binary_size_bytes`, `project_disk_bytes` (`du -sk runs/gio/splittrip` * 1024 right after build), `loc`, `headless_self_verified`, `tests_passed`, `screenshots`, `notes`.
+4. Remove the compiled binary before committing; commit source, `go.mod`/`go.sum`, `BENCH_RESULT.json`, and screenshots on this branch. Report your `BENCH_RESULT.json` summary!
+Placement: this machine (local), the user's repo is local.

@@ -25,7 +25,8 @@ Three completely novel, non-trivial desktop applications (verified to have no pr
 
 - **Machine:** Apple M2 · macOS 27.3.1 (`darwin/arm64`)
 - **Toolchains:** `go1.26.6`, `rustc 1.99.1 (58cf8f9c3 2026-10-13)`, Node `v26.13.0`
-- **Agent:** Independent Antigravity coding agent per `(framework, app)` pair in a fresh git worktree (up to 4 workers running concurrently across waves)
+- **Agent & Orchestration:** Independent Antigravity coding agent per `(framework, app)` pair launched via Orca CLI ([`scripts/dispatch-orca.sh`](scripts/dispatch-orca.sh), `--agent antigravity` using Orca's default session model/effort with no per-framework `--model` or `--effort` overrides; up to 4 workers running concurrently in isolated `new-child` git worktrees)
+- **Complete Prompts:** Both the 3 shared app specifications ([`prompts/`](prompts/)) and all **18 verbatim framework-specific dispatch prompts** ([`prompts/dispatch/`](prompts/dispatch/)) are committed in full
 - **Public docs only:** Go runs forced `GOWORK=off` and fetched published modules from `proxy.golang.org`
 - **Fix cap:** Maximum 3 compile/visual/runtime fix iterations after initial implementation
 - **Headless self-verification:** Recorded `headless_self_verified: true` only when the framework itself could render verifiable screenshots without stealing desktop focus or installing external browser/WebDriver harnesses
@@ -143,7 +144,11 @@ Run `./scripts/measure.sh` to regenerate this table directly from all 18 `BENCH_
 
 ---
 
-## Reproducing the Benchmark
+## Reproducing & Extending the Benchmark
+
+- **All 18 verbatim dispatch prompts:** [`prompts/dispatch/`](prompts/dispatch/) (plus [`prompts/dispatch/TEMPLATE.md`](prompts/dispatch/TEMPLATE.md) for adding new frameworks)
+- **Orchestration & contribution guide:** [`scripts/dispatch-orca.sh`](scripts/dispatch-orca.sh) and [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- **Standardized measurement scripts:** [`scripts/measure.sh`](scripts/measure.sh) (18-run aggregation + isolated Go caches) and [`scripts/measure-run.sh`](scripts/measure-run.sh) (standardized per-run LOC, schema check, and Go/Cargo cold+incremental build timing)
 
 ```sh
 # Print aggregated summary across all 18 BENCH_RESULT.json files + harness_timing.json
@@ -151,6 +156,9 @@ Run `./scripts/measure.sh` to regenerate this table directly from all 18 `BENCH_
 
 # Also measure isolated cold GOMODCACHE + GOCACHE sizes for Shirei, Gio, and Fyne
 ./scripts/measure.sh --go-caches
+
+# Validate a run's BENCH_RESULT.json and standardized non-empty source LOC (add --build for Go/Cargo build timings)
+./scripts/measure-run.sh shirei csvlens
 
 # Run any individual Go app (always with GOWORK=off)
 cd runs/shirei/splittrip && GOWORK=off go test -v ./... && GOWORK=off go run .

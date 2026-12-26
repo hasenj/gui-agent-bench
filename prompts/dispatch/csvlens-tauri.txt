@@ -1,0 +1,27 @@
+You are participating in an independent, blind cross-platform GUI benchmark. Build the desktop application specified in `prompts/csvlens.md` inside `runs/tauri/csvlens/` using **Tauri v2 (Rust backend + TypeScript/HTML/CSS frontend)**.
+
+### Strict Fairness & Isolation Rules
+1. Use **ONLY public documentation** (e.g., `https://v2.tauri.app/`, `https://crates.io/crates/tauri`, `https://npmjs.com`, and standard npm/Cargo caches).
+2. **NEVER read or access `/Users/hasen/code`, `/Users/hasen/.orca`, or any directory outside this git worktree** (except standard npm/Cargo caches).
+3. Maximum **3 compile/visual/runtime fix iterations** after initial implementation. Count accurately how many iterations were needed.
+
+### Build, Verify & Measure
+1. Read `prompts/csvlens.md` and implement `csvlens` cleanly in `runs/tauri/csvlens/` using idiomatic Tauri v2 (Rust commands for fast 50,000-row CSV parsing/sorting/filtering/export + crisp TypeScript/Vite virtualized frontend).
+2. Compile a native macOS release build (`npm run tauri build` or `cargo tauri build --bundles app`), run Rust/frontend tests, and note honestly whether Tauri v2 provides built-in headless screenshot capture without installing Playwright/Selenium/external browser harnesses (if you can verify headlessly via built-in tooling without stealing window focus, save `screenshots/tauri/csvlens/light.png` & `dark.png`; otherwise record `headless_self_verified: false` honestly).
+3. Measure and record in `runs/tauri/csvlens/BENCH_RESULT.json`:
+   - `framework`: `"tauri"`
+   - `version`: exact `@tauri-apps/api` / `tauri` crate version
+   - `app`: `"csvlens"`
+   - `compiled`: true/false
+   - `iterations`: integer (1..3)
+   - `cold_build_sec`: clean build time in seconds
+   - `incremental_build_sec`: incremental rebuild time after touching 1 comment in frontend or `src-tauri/src/lib.rs`
+   - `binary_size_bytes`: size of compiled `.app` bundle (or release binary if `.app` bundle isn't created)
+   - `project_disk_bytes`: total directory size (`du -sk runs/tauri/csvlens` * 1024) right after build — **specifically including `node_modules/` and `src-tauri/target/`**!
+   - `loc`: non-empty lines of source code (excluding lockfiles, `node_modules/`, `target/`, `dist/`)
+   - `headless_self_verified`: true/false
+   - `tests_passed`: true/false
+   - `screenshots`: list of saved relative PNG paths (empty if unsupported)
+   - `notes`: honest summary of ergonomics & any friction encountered
+4. `.gitignore` already ignores `node_modules/`, `target/`, `dist/`, `*.app/`; commit source code, `package.json`, `Cargo.toml`, `BENCH_RESULT.json`, and any screenshots cleanly on this branch. Report your `BENCH_RESULT.json` summary!
+Placement: this machine (local), the user's repo is local.

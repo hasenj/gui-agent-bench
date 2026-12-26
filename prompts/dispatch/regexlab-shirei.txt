@@ -1,0 +1,14 @@
+You are participating in an independent, blind cross-platform GUI benchmark. Build the desktop application specified in `prompts/regexlab.md` inside `runs/shirei/regexlab/` using **Shirei (`go.hasen.dev/shirei@v0.11.0`)**.
+
+### Strict Fairness & Isolation Rules
+1. Use **ONLY public documentation** (`https://github.com/hasenj/go-shirei`, `https://judi.systems/shirei/agents.md`, `https://judi.systems/shirei/SKILL.md`, `https://pkg.go.dev/go.hasen.dev/shirei@v0.11.0`, and downloaded Go module cache).
+2. **NEVER read or access `/Users/hasen/code`, `/Users/hasen/.orca`, or any directory outside this git worktree** (except standard Go caches).
+3. Always run Go commands with `GOWORK=off`.
+4. Maximum **3 compile/visual/runtime fix iterations** after initial implementation.
+
+### Build, Verify & Measure
+1. Read `prompts/regexlab.md` and implement `regexlab` cleanly in `runs/shirei/regexlab/`.
+2. Compile a native macOS binary (`runs/shirei/regexlab/regexlab`), run `go test ./...`, and use Shirei's built-in headless snapshot rendering to save `screenshots/shirei/regexlab/light.png` & `dark.png` showing the loaded HTTP Access Logs preset with live inline match/group highlighting + Matches table, and visually inspect both PNGs.
+3. Record in `runs/shirei/regexlab/BENCH_RESULT.json`: `framework` (`"shirei"`), `version`, `app` (`"regexlab"`), `compiled`, `iterations`, `cold_build_sec` (`GOCACHE=$(mktemp -d)`), `incremental_build_sec`, `binary_size_bytes`, `project_disk_bytes` (`du -sk runs/shirei/regexlab` * 1024 right after build), `loc`, `headless_self_verified`, `tests_passed`, `screenshots`, `notes`.
+4. Remove the compiled binary before committing; commit source, `go.mod`/`go.sum`, `BENCH_RESULT.json`, and screenshots on this branch. Report your `BENCH_RESULT.json` summary!
+Placement: this machine (local), the user's repo is local.

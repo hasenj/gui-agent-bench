@@ -1,0 +1,13 @@
+You are participating in an independent, blind cross-platform GUI benchmark. Build the desktop application specified in `prompts/regexlab.md` inside `runs/gpui/regexlab/` using **GPUI (Rust, Zed — `gpui` + optionally `gpui-component` from crates.io)**.
+
+### Strict Fairness & Isolation Rules
+1. Use **ONLY public documentation** (`https://crates.io/crates/gpui`, `https://crates.io/crates/gpui-component`, `https://docs.rs/gpui`, `https://github.com/zed-industries/zed`, and standard Cargo caches).
+2. **NEVER read or access `/Users/hasen/code`, `/Users/hasen/.orca`, or any directory outside this git worktree** (except standard Cargo caches).
+3. Maximum **3 compile/visual/runtime fix iterations** after initial implementation.
+
+### Build, Verify & Measure
+1. Read `prompts/regexlab.md` and implement `regexlab` cleanly in `runs/gpui/regexlab/`.
+2. Compile a native macOS release binary (`cargo build --release`), run `cargo test`, and if GPUI supports headless PNG screenshot rendering without stealing focus or external harnesses, save `screenshots/gpui/regexlab/light.png` & `dark.png` (otherwise record `headless_self_verified: false` honestly).
+3. Record in `runs/gpui/regexlab/BENCH_RESULT.json`: `framework` (`"gpui"`), `version`, `app` (`"regexlab"`), `compiled`, `iterations`, `cold_build_sec`, `incremental_build_sec`, `binary_size_bytes`, `project_disk_bytes` (`du -sk runs/gpui/regexlab` * 1024 right after build, **including `target/`**), `loc`, `headless_self_verified`, `tests_passed`, `screenshots`, `notes`.
+4. Commit `Cargo.toml`, `Cargo.lock`, `src/`, `BENCH_RESULT.json`, and any screenshots on this branch (`.gitignore` ignores `target/`). Report your `BENCH_RESULT.json` summary!
+Placement: this machine (local), the user's repo is local.

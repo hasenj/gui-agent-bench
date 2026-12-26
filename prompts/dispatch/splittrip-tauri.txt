@@ -1,0 +1,13 @@
+You are participating in an independent, blind cross-platform GUI benchmark. Build the desktop application specified in `prompts/splittrip.md` inside `runs/tauri/splittrip/` using **Tauri v2 (Rust backend + TypeScript/HTML/CSS frontend)**.
+
+### Strict Fairness & Isolation Rules
+1. Use **ONLY public documentation** (`https://v2.tauri.app/`, `https://crates.io/crates/tauri`, `https://npmjs.com`, and standard npm/Cargo caches).
+2. **NEVER read or access `/Users/hasen/code`, `/Users/hasen/.orca`, or any directory outside this git worktree** (except standard npm/Cargo caches).
+3. Maximum **3 compile/visual/runtime fix iterations** after initial implementation.
+
+### Build, Verify & Measure
+1. Read `prompts/splittrip.md` and implement `splittrip` cleanly in `runs/tauri/splittrip/`.
+2. Compile a native macOS release build (`npm run tauri build` or `cargo tauri build --bundles app`), run Rust/frontend tests, and note honestly whether Tauri v2 supports built-in headless screenshot capture without external browser harnesses (`headless_self_verified`).
+3. Record in `runs/tauri/splittrip/BENCH_RESULT.json`: `framework` (`"tauri"`), `version`, `app` (`"splittrip"`), `compiled`, `iterations`, `cold_build_sec`, `incremental_build_sec`, `binary_size_bytes` (`.app` bundle size), `project_disk_bytes` (`du -sk runs/tauri/splittrip` * 1024 right after build, **including `node_modules/` and `src-tauri/target/`**), `loc`, `headless_self_verified`, `tests_passed`, `screenshots`, `notes`.
+4. Commit source code, manifests, `BENCH_RESULT.json`, and any screenshots cleanly on this branch. Report your `BENCH_RESULT.json` summary!
+Placement: this machine (local), the user's repo is local.

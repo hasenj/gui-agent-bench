@@ -1,0 +1,27 @@
+You are participating in an independent, blind cross-platform GUI benchmark. Build the desktop application specified in `prompts/csvlens.md` inside `runs/electron/csvlens/` using **Electron (Node + TypeScript/HTML/CSS)**.
+
+### Strict Fairness & Isolation Rules
+1. Use **ONLY public documentation** (e.g., `https://www.electronjs.org/docs/latest`, `https://npmjs.com`, and standard npm caches).
+2. **NEVER read or access `/Users/hasen/code`, `/Users/hasen/.orca`, or any directory outside this git worktree** (except standard npm caches).
+3. Maximum **3 compile/visual/runtime fix iterations** after initial implementation. Count accurately how many iterations were needed.
+
+### Build, Verify & Measure
+1. Read `prompts/csvlens.md` and implement `csvlens` cleanly in `runs/electron/csvlens/` using idiomatic Electron (main process IPC for fast local 50,000-row CSV read/export/open dialog + crisp TypeScript/HTML virtualized renderer).
+2. Build & package a native macOS `.app` bundle (e.g., via `electron-builder` or `@electron/packager`), run unit tests, and note honestly whether Electron provides built-in headless screenshot capture without extra external Playwright/Spectron harnesses (or use Electron's own built-in `BrowserWindow({ show: false })` + `capturePage()` if cleanly supported without stealing focus to save `screenshots/electron/csvlens/light.png` & `dark.png`!).
+3. Measure and record in `runs/electron/csvlens/BENCH_RESULT.json`:
+   - `framework`: `"electron"`
+   - `version`: exact `electron` version from `package.json` / `package-lock.json`
+   - `app`: `"csvlens"`
+   - `compiled`: true/false
+   - `iterations`: integer (1..3)
+   - `cold_build_sec`: clean build + package time in seconds
+   - `incremental_build_sec`: incremental rebuild time after touching 1 comment in renderer source
+   - `binary_size_bytes`: total size of packaged macOS `.app` bundle (`du -sk` * 1024)
+   - `project_disk_bytes`: total directory size (`du -sk runs/electron/csvlens` * 1024) right after build — **specifically including `node_modules/` and `dist/`/`out/`**!
+   - `loc`: non-empty lines of source code (excluding lockfiles, `node_modules/`, `dist/`, `out/`)
+   - `headless_self_verified`: true/false
+   - `tests_passed`: true/false
+   - `screenshots`: list of saved relative PNG paths (empty if unsupported)
+   - `notes`: honest summary of ergonomics & any friction encountered
+4. `.gitignore` already ignores `node_modules/`, `dist/`, `out/`, `*.app/`; commit source code, `package.json`, `BENCH_RESULT.json`, and any screenshots cleanly on this branch. Report your `BENCH_RESULT.json` summary!
+Placement: this machine (local), the user's repo is local.

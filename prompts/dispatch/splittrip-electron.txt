@@ -1,0 +1,13 @@
+You are participating in an independent, blind cross-platform GUI benchmark. Build the desktop application specified in `prompts/splittrip.md` inside `runs/electron/splittrip/` using **Electron (Node + TypeScript/HTML/CSS)**.
+
+### Strict Fairness & Isolation Rules
+1. Use **ONLY public documentation** (`https://www.electronjs.org/docs/latest`, `https://npmjs.com`, and standard npm caches).
+2. **NEVER read or access `/Users/hasen/code`, `/Users/hasen/.orca`, or any directory outside this git worktree** (except standard npm caches).
+3. Maximum **3 compile/visual/runtime fix iterations** after initial implementation.
+
+### Build, Verify & Measure
+1. Read `prompts/splittrip.md` and implement `splittrip` cleanly in `runs/electron/splittrip/`.
+2. Build & package a native macOS `.app` bundle, run unit tests, and if Electron's built-in `BrowserWindow({ show: false })` + `capturePage()` cleanly captures light & dark screenshots without external harnesses or stealing focus, save `screenshots/electron/splittrip/light.png` & `dark.png` (otherwise record `headless_self_verified: false` honestly).
+3. Record in `runs/electron/splittrip/BENCH_RESULT.json`: `framework` (`"electron"`), `version`, `app` (`"splittrip"`), `compiled`, `iterations`, `cold_build_sec`, `incremental_build_sec`, `binary_size_bytes` (packaged `.app` size), `project_disk_bytes` (`du -sk runs/electron/splittrip` * 1024 right after build, **including `node_modules/` and `dist/`/`out/`**), `loc`, `headless_self_verified`, `tests_passed`, `screenshots`, `notes`.
+4. Commit source code, `package.json`, `BENCH_RESULT.json`, and any screenshots cleanly on this branch. Report your `BENCH_RESULT.json` summary!
+Placement: this machine (local), the user's repo is local.

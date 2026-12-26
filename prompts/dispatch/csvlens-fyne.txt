@@ -1,0 +1,28 @@
+You are participating in an independent, blind cross-platform GUI benchmark. Build the desktop application specified in `prompts/csvlens.md` inside `runs/fyne/csvlens/` using **Fyne (`fyne.io/fyne/v2@latest`)**.
+
+### Strict Fairness & Isolation Rules
+1. Use **ONLY public documentation** (e.g., `https://docs.fyne.io/`, `https://github.com/fyne-io/fyne`, `https://pkg.go.dev/fyne.io/fyne/v2`, and downloaded Go module cache).
+2. **NEVER read or access `/Users/hasen/code`, `/Users/hasen/.orca`, or any directory outside this git worktree** (except standard Go module/build caches).
+3. Always run Go commands with `GOWORK=off` so dependencies resolve strictly from the public Go module proxy.
+4. Maximum **3 compile/visual/runtime fix iterations** after initial implementation. Count accurately how many iterations were needed.
+
+### Build, Verify & Measure
+1. Read `prompts/csvlens.md` and implement `csvlens` cleanly in `runs/fyne/csvlens/`.
+2. Compile a native macOS binary (`runs/fyne/csvlens/csvlens`), run `go test ./...`, and if Fyne's built-in test driver (`fyne.io/fyne/v2/test`) supports headless rendering/screenshots without stealing focus or installing extra external harnesses, save `screenshots/fyne/csvlens/light.png` and `screenshots/fyne/csvlens/dark.png` and visually inspect them (otherwise record `headless_self_verified: false` honestly).
+3. Measure and record in `runs/fyne/csvlens/BENCH_RESULT.json`:
+   - `framework`: `"fyne"`
+   - `version`: exact version from `go.mod`
+   - `app`: `"csvlens"`
+   - `compiled`: true/false
+   - `iterations`: integer (1..3)
+   - `cold_build_sec`: clean build time in seconds (with `GOCACHE=$(mktemp -d)`)
+   - `incremental_build_sec`: rebuild time after touching 1 comment in `main.go`
+   - `binary_size_bytes`: size of compiled native binary
+   - `project_disk_bytes`: total directory size (`du -sk runs/fyne/csvlens` * 1024) right after build (before removing the binary for git)
+   - `loc`: non-empty lines of source code (excluding `go.sum`)
+   - `headless_self_verified`: true/false
+   - `tests_passed`: true/false
+   - `screenshots`: list of saved relative PNG paths (empty if unsupported)
+   - `notes`: honest summary of ergonomics & any friction encountered
+4. Remove the compiled binary (`runs/fyne/csvlens/csvlens`) before committing so only source code, `go.mod`/`go.sum`, `BENCH_RESULT.json`, and any screenshots are committed on this branch. Report your `BENCH_RESULT.json` summary!
+Placement: this machine (local), the user's repo is local.
