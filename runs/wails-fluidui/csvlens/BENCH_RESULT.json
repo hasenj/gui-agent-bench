@@ -1,0 +1,19 @@
+{
+  "framework": "wails-fluidui",
+  "version": "v3.2.0",
+  "app": "csvlens",
+  "compiled": true,
+  "iterations": 3,
+  "cold_build_sec": 16.436,
+  "incremental_build_sec": 3.072,
+  "binary_size_bytes": 49631570,
+  "project_disk_bytes": 49717248,
+  "loc": 1929,
+  "headless_self_verified": true,
+  "tests_passed": true,
+  "screenshots": [
+    "screenshots/wails-fluidui/csvlens/light.png",
+    "screenshots/wails-fluidui/csvlens/dark.png"
+  ],
+  "notes": "Pure Go Wails v3.2.0 FluidUI desktop app with zero WebView/JS. Uses FluidUI VirtualList for 50,000-row virtualization, CustomElement for clickable numeric-aware sortable & drag-resizable column headers, horizontal scrollbar, and scrollable word-wrapped Row Inspector inside a Resizable split pane, plus native Wails Open/Save file dialogs, live cross-column search, status dropdown filter, and Light/Dark theme switching. Headless light.png and dark.png screenshots captured and visually verified using FluidUI's built-in software Renderer (fluidui.NewRenderer) without opening OS windows or stealing focus. Fix iterations: (1) SaveFileDialogStruct.SetMessage and test RGBA method, (2) Retina physical sizing in headless renderer + VirtualList focus click in test + inspector spacing, (3) column width sizing so id/timestamp never truncate."
+}
