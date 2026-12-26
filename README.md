@@ -144,17 +144,27 @@ Run `./scripts/measure.sh` to regenerate this table directly from all 18 `BENCH_
 
 ---
 
+## Community Submissions
+
+Community-contributed runs on additional frameworks or agents live here rather than in the Apple M2 baseline table above, because different hardware, compiler versions, and agent dispatchers make wall-clock timings non-comparable across machines.
+
+Every community submission includes explicit contributor attribution (`@github`), an affiliation/disclaimer (mirroring the Shirei disclosure at the top of this README), and the exact hardware/toolchain used. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the `runs/<framework>/SUBMISSION.json` format.
+
+*(Community entries will appear below as PRs are merged.)*
+
+---
+
 ## Reproducing & Extending the Benchmark
 
-- **All 18 verbatim dispatch prompts:** [`prompts/dispatch/`](prompts/dispatch/) (plus [`prompts/dispatch/TEMPLATE.md`](prompts/dispatch/TEMPLATE.md) for adding new frameworks)
+- **All 18 verbatim baseline dispatch prompts:** [`prompts/dispatch/`](prompts/dispatch/) (plus [`prompts/dispatch/TEMPLATE.md`](prompts/dispatch/TEMPLATE.md) for adding new frameworks)
 - **Orchestration & contribution guide:** [`scripts/dispatch-orca.sh`](scripts/dispatch-orca.sh) and [`CONTRIBUTING.md`](CONTRIBUTING.md)
-- **Standardized measurement scripts:** [`scripts/measure.sh`](scripts/measure.sh) (18-run aggregation + isolated Go caches) and [`scripts/measure-run.sh`](scripts/measure-run.sh) (standardized per-run LOC, schema check, and Go/Cargo cold+incremental build timing)
+- **Standardized measurement scripts:** [`scripts/measure.sh`](scripts/measure.sh) (baseline + auto-discovered community submissions + isolated Go caches) and [`scripts/measure-run.sh`](scripts/measure-run.sh) (standardized per-run LOC, schema check, and Go/Cargo cold+incremental build timing)
 
 ```sh
-# Print aggregated summary across all 18 BENCH_RESULT.json files + harness_timing.json
+# Print aggregated summary across all BENCH_RESULT.json files (baseline + community submissions)
 ./scripts/measure.sh
 
-# Also measure isolated cold GOMODCACHE + GOCACHE sizes for Shirei, Gio, and Fyne
+# Also measure isolated cold GOMODCACHE + GOCACHE sizes for all Go frameworks
 ./scripts/measure.sh --go-caches
 
 # Validate a run's BENCH_RESULT.json and standardized non-empty source LOC (add --build for Go/Cargo build timings)
